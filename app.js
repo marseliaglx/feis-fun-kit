@@ -413,6 +413,7 @@ const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
 /* ---------- game state (memory only, nothing stored) ---------- */
 let G = null;
+let view = "home"; /* home | robot | bless | wyr | bingo | daily | mum */
 function newGame(character){
   const robots = ROBOTS.filter(r => r.name !== character.name).slice(0,3)
     .map(r => ({...r, score:0, isRobot:true}));
@@ -519,11 +520,15 @@ function render(){
   $("#langEn").classList.toggle("on", lang==="en");
   $("#langPl").classList.toggle("on", lang==="pl");
   document.documentElement.lang = lang;
-  $("#footNote").textContent = t().foot;
+  $("#footNote").textContent = view === "robot" ? t().foot : gt().foot;
+  const hb = $("#headHome");
+  if(hb) hb.textContent = "🏠 " + gt().allGames;
+  if(view === "home") return renderHome();
+  if(view !== "robot") return renderMini();
   const app = $("#app");
 
   if(!G){
-    app.innerHTML =
+    app.innerHTML = backHtml() +
       '<section class="hero"><div class="trio">' +
       DANCERS.map(d=>'<img src="'+d+'" alt="">').join("") + "</div>" +
       '<p class="edition">✦ Feis Fun Kit · '+esc(t().edition)+' 🤖</p>' +
@@ -538,6 +543,7 @@ function render(){
     app.querySelectorAll(".char").forEach(b=>b.onclick=()=>{
       G = newGame(CHARACTERS[Number(b.dataset.c)]); render();
     });
+    bindBack();
     return;
   }
 
@@ -633,6 +639,8 @@ function shareGame(){
     const b=$("#shareBtn"); if(b) b.textContent="✅ "+t().copied;
   }).catch(()=>{});
 }
+const headHomeBtn = $("#headHome");
+if(headHomeBtn) headHomeBtn.onclick = ()=>{ clearTimers(); view = "home"; M = null; render(); window.scrollTo(0,0); };
 $("#langEn").onclick = ()=>{ lang="en"; render(); };
 $("#langPl").onclick = ()=>{ lang="pl"; render(); };
 render();

@@ -127,3 +127,43 @@ footer{max-width:760px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font
 .answer.mine{border-color:var(--mint);background:var(--mint-soft)}
 .players{justify-content:center}
 @media (max-width:420px){.char span{font-size:13px}.brand{font-size:17px}}
+
+/* ---- Feis Fun Kit menu + mini games ---- */
+.head-home{font:inherit;font-weight:800;font-size:14px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink);min-height:40px}
+.top{flex-wrap:wrap}
+.hero.mini h1{font-size:clamp(26px,6vw,38px)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media (max-width:520px){.menu{grid-template-columns:1fr}}
+.menu-card{background:#fff;border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:44px;transition:transform .1s,border-color .1s}
+.menu-card:hover{transform:translateY(-3px) rotate(-.4deg);border-color:var(--pink)}
+.menu-card strong{font-size:20px;line-height:1.15}
+.menu-card span:last-child{color:var(--muted);font-weight:600;line-height:1.4}
+.menu-emoji{font-size:36px}
+.share-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.bless-panel{text-align:center}
+.bless-dancer{width:150px;border-radius:18px;border:4px solid #fff;box-shadow:var(--shadow)}
+.num-label{display:block;font-weight:800;font-size:17px;margin:14px 0 8px}
+.num-input{font:inherit;font-size:34px;font-weight:800;text-align:center;width:min(260px,80%);padding:12px;border:3px solid var(--lav);border-radius:16px;color:var(--ink);background:var(--lav-soft)}
+.err{color:#d6336c;font-weight:800}
+.bless-card{background:linear-gradient(145deg,var(--butter-soft),var(--pink-soft));border:3px solid var(--butter);border-radius:var(--radius);padding:22px;margin-top:18px}
+.bless-num{display:inline-block;background:#fff;border:3px solid var(--pink);color:var(--pink);font-size:40px;font-weight:800;border-radius:16px;padding:4px 26px;margin-bottom:10px}
+.bless-card p{font-size:19px;font-weight:700;line-height:1.45;margin:8px 0}
+.bless-card .ritual{color:var(--muted);font-size:16px}
+.wyr{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin:14px 0}
+.wyr-card{font:inherit;font-size:19px;font-weight:800;color:var(--ink);border-radius:18px;padding:22px 18px;cursor:pointer;min-height:76px;transition:transform .1s}
+.wyr-card.a{background:var(--pink-soft);border:3px solid var(--pink)}
+.wyr-card.b{background:var(--mint-soft);border:3px solid var(--mint)}
+.wyr-card:hover:not(:disabled){transform:translateY(-3px)}
+.wyr-card.picked{outline:4px solid var(--butter)}
+.wyr-card:disabled{opacity:.75;cursor:default}
+.wyr-or{text-align:center;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:2px}
+.split-bar{display:flex;border-radius:999px;overflow:hidden;font-weight:800;color:#fff;margin:14px 0 6px;min-height:34px}
+.split-a{background:var(--pink);display:flex;align-items:center;justify-content:center;min-width:44px}
+.split-b{background:var(--mint);display:flex;align-items:center;justify-content:center;min-width:44px}
+.bingo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:14px 0}
+.bingo-cell{font:inherit;font-size:12.5px;font-weight:700;line-height:1.25;color:var(--ink);background:#fff;border:2.5px solid var(--line);border-radius:13px;padding:9px 5px;min-height:74px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bingo-cell.marked{background:var(--mint-soft);border-color:var(--mint)}
+.bingo-cell.free{background:var(--butter-soft);border-color:var(--butter);font-size:22px;cursor:default}
+.bingo-cell.free span{font-size:11px;letter-spacing:1px}
+.bingo-win{text-align:center;font-size:24px;font-weight:800;color:var(--pink);margin:10px 0}
+@media (max-width:420px){.bingo-cell{font-size:11px;min-height:66px;padding:7px 3px}}
