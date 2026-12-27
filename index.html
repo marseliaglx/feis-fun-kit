@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feis Fun Kit Rooms — Co by było gdyby / Recall Me Maybe</title>
+<meta name="description" content="A sassy, kid-safe Irish dancing card game to play with friends, each on their own phone.">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="config.js" onerror="window.__noConfig=true"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="spark">✦</span> Feis Fun Kit <span class="rooms">Rooms</span></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="langEn" type="button">English</button>
+    <button id="langPl" type="button">Polski</button>
+  </div>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<footer>
+  <p id="footNote"></p>
+</footer>
+<script src="dancers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
