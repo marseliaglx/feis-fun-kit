@@ -50,42 +50,90 @@ const MENU = [
 
 /* ---------- Bless Your Number: number only, no name, no category ---------- */
 const BLESSINGS = [
-  ["Number {n} has been sprinkled with courage and a tiny bit of glitter.","Numer {n} został posypany odwagą i odrobiną brokatu."],
-  ["The Feis Fairy has polished number {n} until it sparkles. Shine on.","Wróżka Feisu wypolerowała numer {n} na błysk. Błyszcz dalej."],
-  ["Number {n}: officially brave, unofficially fabulous.","Numer {n}: oficjalnie odważny, nieoficjalnie fantastyczny."],
-  ["A small cloud of luck now follows number {n} around the hall.","Mała chmurka szczęścia chodzi teraz za numerem {n} po hali."],
-  ["Number {n} has been blessed with steady feet and a happy heart.","Numer {n} otrzymał błogosławieństwo pewnych stóp i szczęśliwego serca."],
-  ["The Feis Fairy whispers: number {n}, you have got this.","Wróżka Feisu szepcze: numerze {n}, dasz radę."],
-  ["Number {n} is now powered by courage, kindness and snacks.","Numer {n} działa teraz na odwagę, życzliwość i przekąski."],
-  ["Sparkles deployed around number {n}. Wig security: excellent.","Brokat rozmieszczony wokół numeru {n}. Bezpieczeństwo peruki: znakomite."],
-  ["Number {n} has received one (1) extra dose of stage sparkle.","Numer {n} otrzymał jedną (1) dodatkową dawkę scenicznego błysku."],
-  ["The Feis Fairy has tied number {n}'s laces with invisible courage.","Wróżka Feisu zawiązała sznurówki numeru {n} niewidzialną odwagą."],
-  ["Number {n}: calm mind, clicky feet, champion smile.","Numer {n}: spokojna głowa, klikające stopy, uśmiech mistrza."],
-  ["A gentle breeze of confidence now surrounds number {n}.","Delikatny wietrzyk pewności siebie otacza teraz numer {n}."],
-  ["Number {n} has been sprinkled with patience for the results wait.","Numer {n} został posypany cierpliwością na czas oczekiwania na wyniki."],
-  ["The Feis Fairy rates number {n}: ten out of ten for bravery.","Wróżka Feisu ocenia numer {n}: dziesięć na dziesięć za odwagę."],
-  ["Number {n} carries a pocketful of courage today. Use freely.","Numer {n} ma dziś kieszeń pełną odwagi. Używaj śmiało."],
-  ["Blessed and ready: number {n}, go and enjoy your dance.","Pobłogosławiony i gotowy: numerze {n}, idź i ciesz się tańcem."]
+  ["Number {n}, the Feis Fairy has sprinkled a little courage over your shoes. If your tummy feels fluttery, that just means you care, and caring is a lovely thing. Breathe in the music, lift your chin, and let your feet tell the story they have practised so many times. Whatever happens, you belong on that stage.",
+   "Numerze {n}, Wróżka Feisu posypała Twoje buty odrobiną odwagi. Jeśli w brzuchu masz motylki, to znaczy, że Ci zależy, a to piękna rzecz. Oddychaj razem z muzyką, podnieś głowę i pozwól stopom opowiedzieć historię, którą tyle razy ćwiczyły. Cokolwiek się wydarzy, Twoje miejsce jest na tej scenie."],
+  ["Dear number {n}, your steps are already inside you, tucked safely in your feet. You do not have to be perfect, you only have to dance with your whole heart. Smile like the music is your friend, because it is. Someone who loves you is already so proud.",
+   "Drogi numerze {n}, Twoje kroki już są w Tobie, bezpiecznie schowane w stopach. Nie musisz tańczyć idealnie, wystarczy, że zatańczysz całym sercem. Uśmiechaj się tak, jakby muzyka była Twoją przyjaciółką, bo nią jest. Ktoś, kto Cię kocha, już jest z Ciebie bardzo dumny."],
+  ["Number {n} has been blessed with a calm mind and a brave, happy heart. When the music starts, listen for the first beat and let it carry you. If a step wobbles, keep smiling and keep going, dancers do that all the time. One wobbly moment never tells the whole story.",
+   "Numer {n} otrzymał błogosławieństwo spokojnej głowy oraz odważnego, szczęśliwego serca. Gdy zacznie się muzyka, wsłuchaj się w pierwszy takt i pozwól, by Cię poniósł. Jeśli jakiś krok się zachwieje, uśmiechaj się dalej i tańcz dalej, tancerze tak robią cały czas. Jedna chwila zawahania nigdy nie opowiada całej historii."],
+  ["The Feis Fairy has polished number {n} with sparkle and kindness. Before you dance, look around at your dance friends and remember you are all in this together. Cheer for them, and let their cheers fill you up too. Kind dancers shine the brightest of all.",
+   "Wróżka Feisu wypolerowała numer {n} błyskiem i życzliwością. Zanim zatańczysz, rozejrzyj się na tanecznych przyjaciół i pamiętaj, że jesteście w tym razem. Kibicuj im i pozwól, by ich kibicowanie też dodało Ci sił. Życzliwi tancerze błyszczą najjaśniej ze wszystkich."],
+  ["Number {n}, those heavy shoes may feel big, but your courage is bigger. Every click you make is a little drumbeat saying, I am here, I can do this. Stand tall, shoulders down, heart open. The stage is lucky to have you today.",
+   "Numerze {n}, te ciężkie buty mogą wydawać się wielkie, ale Twoja odwaga jest większa. Każdy Twój klik to mały rytm bębna mówiący: jestem tutaj, dam radę. Stań prosto, opuść ramiona, otwórz serce. Scena ma dziś szczęście, że na niej jesteś."],
+  ["A soft cloud of calm now floats around number {n}. Waiting for results can feel very long, so fill the wait with snacks, giggles and being proud of dancing at all. You were brave enough to get up there, and that matters. Rest now, brave dancer, you have earned it.",
+   "Miękka chmurka spokoju unosi się teraz wokół numeru {n}. Czekanie na wyniki potrafi dłużyć się bardzo, więc wypełnij je przekąskami, śmiechem i dumą z samego występu. Wystarczyło odwagi, by wyjść na scenę, i to się liczy. Odpocznij teraz, zasługujesz na to."],
+  ["Number {n}, the Fairy has tucked a tiny star into your wig for luck. Not luck that promises anything, just the warm kind that reminds you to believe in yourself. Dance for the joy of the music, for the friend beside you, for the little dancer you used to be. That joy is the real sparkle.",
+   "Numerze {n}, Wróżka schowała w Twojej peruce małą gwiazdkę na szczęście. Nie takie szczęście, które coś obiecuje, tylko to ciepłe, które przypomina, by wierzyć w siebie. Tańcz dla radości z muzyki, dla przyjaciela obok, dla małej tancerki lub małego tancerza, którym kiedyś byłaś lub byłeś. Ta radość to prawdziwy błysk."],
+  ["Blessed be number {n}, with steady feet and a smile that reaches your eyes. The adjudicator is just a person who loves dancing, so dance like you are sharing something you love. Your best is always enough for today. And today, your best is going to be beautiful to watch.",
+   "Niech numer {n} ma pewne stopy i uśmiech sięgający oczu. Sędzia to po prostu osoba, która kocha taniec, więc tańcz tak, jakbyś dzielił się czymś, co kochasz. Twoje „najlepiej jak potrafię” zawsze wystarcza na dziś. A dziś będzie pięknie na to patrzeć."],
+  ["Number {n}, if nerves arrive, thank them politely and dance anyway. Nerves mean your heart is awake and ready. Think of your favourite step, the one that makes you grin, and let that feeling lead. You have practised, you have prepared, and now you get to enjoy it.",
+   "Numerze {n}, jeśli pojawi się trema, podziękuj jej grzecznie i tańcz mimo wszystko. Trema znaczy, że serce jest obudzone i gotowe. Pomyśl o ulubionym kroku, tym, który wywołuje uśmiech, i pozwól temu uczuciu prowadzić. Ćwiczenie i przygotowania masz za sobą, teraz czas się tym cieszyć."],
+  ["The Feis Fairy wraps number {n} in a hug made of courage and glitter. Backstage, be the dancer who smiles at someone new, because a friendly face can save a whole day. Then step out and shine in your own way. There is only one dancer exactly like you, and that is your superpower.",
+   "Wróżka Feisu otula numer {n} uściskiem z odwagi i brokatu. Za kulisami bądź osobą, która uśmiecha się do kogoś nowego, bo przyjazna twarz potrafi uratować cały dzień. Potem wyjdź i błyszcz po swojemu. Jest tylko jeden taki tancerz jak Ty i to jest Twoja supermoc."],
+  ["Number {n} is blessed with music in the feet and sunshine in the heart. When you hear your tune, imagine it is a path of light and you are skipping along it. Turn, leap, click, smile. Every dance is a small celebration, and you are invited.",
+   "Numer {n} ma muzykę w stopach i słońce w sercu. Gdy usłyszysz swoją melodię, wyobraź sobie, że to ścieżka światła, po której podskakujesz. Obrót, skok, klik, uśmiech. Każdy taniec to małe święto, a Ty jesteś na nie zaproszona lub zaproszony."],
+  ["Dear number {n}, remember how far you have come since your very first class. All those practices, all that trying again, brought you here. Be proud of the dancer you are becoming. Today is one more happy page in your story.",
+   "Drogi numerze {n}, przypomnij sobie, jak długą drogę przeszłaś lub przeszedłeś od pierwszych zajęć. Wszystkie te treningi i wszystkie próby od nowa doprowadziły Cię tutaj. Bądź dumna lub dumny z tancerki albo tancerza, którym się stajesz. Dziś to kolejna szczęśliwa strona Twojej historii."],
+  ["Number {n}, may your laces stay tied, your socks stay up and your smile stay easy. May you remember every step, and forgive yourself kindly if one goes wandering. Dancers are not robots, and that is wonderful. A real, joyful dance beats a perfect one every time.",
+   "Numerze {n}, niech sznurówki trzymają się mocno, skarpetki nie zjeżdżają, a uśmiech przychodzi łatwo. Niech każdy krok wraca do Ciebie, a jeśli jeden zabłądzi, wybacz sobie życzliwie. Tancerze nie są robotami i to jest wspaniałe. Prawdziwy, radosny taniec zawsze wygrywa z idealnym."],
+  ["The Fairy has sprinkled patience over number {n} for the long results wait. While you wait, celebrate your friends, hug your family and enjoy being part of this sparkly day. Results are only one small part of a feis. The dancing, the friends and the chips are the rest, and they are already yours.",
+   "Wróżka posypała numer {n} cierpliwością na długie czekanie na wyniki. W tym czasie ciesz się z przyjaciółmi, przytul rodzinę i raduj się tym błyszczącym dniem. Wyniki to tylko mała część feisu. Taniec, przyjaciele i frytki to reszta, a one już są Twoje."],
+  ["Number {n}, stand like you mean it and smile like you love it, because you do. Your teacher believes in you, your family believes in you, and now the Fairy is adding a little extra belief on top. Take a deep breath and go and show them your dance. We are all cheering, quietly and loudly at once.",
+   "Numerze {n}, stań pewnie i uśmiechaj się tak, jakbyś to kochała lub kochał, bo tak jest. Nauczycielka w Ciebie wierzy, rodzina w Ciebie wierzy, a Wróżka dokłada jeszcze trochę wiary na wierzch. Weź głęboki oddech i pokaż im swój taniec. Wszyscy kibicujemy, po cichu i głośno jednocześnie."],
+  ["A blessing for number {n}: brave before the music, joyful during it, and proud afterwards, whatever the results sheet says. You danced, and dancing takes courage that not everyone has. Keep that proud feeling safe in your heart. It belongs to you and nobody can take it away.",
+   "Błogosławieństwo dla numeru {n}: odwaga przed muzyką, radość w jej trakcie i duma potem, cokolwiek powie karta wyników. Zatańczyłaś lub zatańczyłeś, a taniec wymaga odwagi, której nie każdy ma. Trzymaj to uczucie dumy bezpiecznie w sercu. Należy do Ciebie i nikt Ci go nie odbierze."],
+  ["Number {n}, imagine your courage as a warm light in your chest. With every breath it glows a little brighter, from your heart right down to your toes. When your number is called, carry that light onto the stage. Let everyone see how much you love to dance.",
+   "Numerze {n}, wyobraź sobie swoją odwagę jako ciepłe światło w piersi. Z każdym oddechem świeci trochę jaśniej, od serca aż po palce stóp. Gdy wywołają Twój numer, zanieś to światło na scenę. Niech wszyscy zobaczą, jak bardzo kochasz tańczyć."],
+  ["The Feis Fairy has blessed number {n} with kind thoughts. Be kind to the dancer beside you, kind to your friends waiting for results, and extra kind to yourself. Kindness makes the whole hall warmer. And a warm heart dances beautifully.",
+   "Wróżka Feisu pobłogosławiła numer {n} życzliwymi myślami. Bądź życzliwa lub życzliwy dla tancerza obok, dla przyjaciół czekających na wyniki i szczególnie dla siebie. Życzliwość ogrzewa całą halę. A ciepłe serce tańczy pięknie."],
+  ["Number {n}, your wig is magnificent, your costume sparkles, but the best thing you are wearing is your brave face. Put it on with your smile and dance like the music was written just for you. If you forget a tiny bit, invent a happy bit and carry on. The Fairy will never tell.",
+   "Numerze {n}, peruka jest wspaniała, strój błyszczy, ale najlepszą rzeczą, którą masz na sobie, jest odważna mina. Załóż ją razem z uśmiechem i tańcz tak, jakby muzykę napisano specjalnie dla Ciebie. Jeśli zapomnisz małego fragmentu, wymyśl szczęśliwy fragment i tańcz dalej. Wróżka nikomu nie powie."],
+  ["Dear number {n}, today you get to do the thing you love, in front of people who love it too. That is a pretty magical day already. Dance big, dance happy, and finish with a smile that says, I did that. Then go and find your people for a hug.",
+   "Drogi numerze {n}, dziś możesz robić to, co kochasz, przed ludźmi, którzy też to kochają. To już jest całkiem magiczny dzień. Tańcz z rozmachem, tańcz radośnie i zakończ uśmiechem mówiącym: zrobiłam to albo zrobiłem to. Potem znajdź swoich ludzi i przytul się mocno."],
+  ["Number {n} has been given an extra sprinkle of belief. Believe in your practice, believe in your feet, believe in the dancer you are becoming. Some dances feel easy and some feel wobbly, and both kinds help you grow. Every single one counts.",
+   "Numer {n} dostał dodatkową porcję wiary. Wierz w swoje treningi, wierz w swoje stopy, wierz w tancerkę lub tancerza, którym się stajesz. Niektóre tańce są łatwe, inne chwiejne, a oba rodzaje pomagają rosnąć. Każdy się liczy."],
+  ["The Fairy whispers to number {n}: slow down, breathe, you have time. The music will wait for your first step, and your feet know the way. Look up, smile out, and enjoy being seen. This is your moment and it is a good one.",
+   "Wróżka szepcze do numeru {n}: zwolnij, oddychaj, masz czas. Muzyka poczeka na pierwszy krok, a stopy znają drogę. Podnieś wzrok, uśmiechnij się szeroko i ciesz się tym, że wszyscy patrzą. To Twoja chwila i jest dobra."],
+  ["Number {n}, may you dance like nobody is marking you and everybody is cheering for you. Because in the ways that matter, they are. Your family, your friends and your teacher are proud before you even start. Let that love make your jumps a little higher.",
+   "Numerze {n}, tańcz tak, jakby nikt Cię nie oceniał, a wszyscy Ci kibicowali. Bo w tym, co najważniejsze, tak właśnie jest. Rodzina, przyjaciele i nauczycielka są dumni, zanim jeszcze zaczniesz. Niech ta miłość podniesie Twoje skoki trochę wyżej."],
+  ["A blessing of giggles for number {n}. Feis days are long and serious faces are everywhere, so your smile is a gift to the whole hall. Share it backstage, share it on stage, keep some for yourself. Happy dancers make happy dances.",
+   "Błogosławieństwo chichotu dla numeru {n}. Dni feisowe są długie i wszędzie pełno poważnych min, więc Twój uśmiech jest prezentem dla całej hali. Dziel się nim za kulisami, dziel się nim na scenie i zostaw trochę dla siebie. Szczęśliwi tancerze tworzą szczęśliwe tańce."],
+  ["Number {n}, the Fairy has tied your laces with courage and your heart with hope. Hope is a good thing to carry, as long as you remember your worth was never hanging on one result. You are loved, you are learning, you are shining. Now go and dance like it.",
+   "Numerze {n}, Wróżka zawiązała Twoje sznurówki odwagą, a serce nadzieją. Nadzieję dobrze jest nosić przy sobie, o ile pamiętasz, że Twoja wartość nigdy nie wisiała na jednym wyniku. Jesteś kochana lub kochany, uczysz się i błyszczysz. A teraz tańcz tak, jakbyś o tym wiedziała lub wiedział."],
+  ["Dear number {n}, if today feels big, make it small: one breath, one step, one smile at a time. Big days are just lots of little moments holding hands. You can do the next little moment. And then the next one after that.",
+   "Drogi numerze {n}, jeśli dziś wydaje się wielkie, zrób je małe: jeden oddech, jeden krok, jeden uśmiech naraz. Wielkie dni to po prostu dużo małych chwil trzymających się za ręce. Poradzisz sobie z następną małą chwilą. A potem z kolejną."],
+  ["Number {n} is blessed with strong legs, a steady heart and friends who cheer too loudly. Lean on all three today. Dance your dance, clap for your friends, and soak up the sparkly chaos. This is the good stuff you will remember.",
+   "Numer {n} ma silne nogi, spokojne serce i przyjaciół, którzy kibicują za głośno. Oprzyj się dziś na wszystkich trzech. Zatańcz swój taniec, klaszcz dla przyjaciół i chłoń ten błyszczący chaos. To są te dobre rzeczy, które się pamięta."],
+  ["The Feis Fairy sends number {n} a pocketful of courage for the stage and a pocketful of patience for the wait. Use the courage first, save the patience for later, and keep a smile in the middle pocket. You have everything you need. Now, deep breath, chin up, and dance.",
+   "Wróżka Feisu wysyła numerowi {n} kieszeń odwagi na scenę i kieszeń cierpliwości na czekanie. Najpierw użyj odwagi, cierpliwość zostaw na później, a uśmiech trzymaj w środkowej kieszeni. Masz wszystko, czego potrzebujesz. A teraz głęboki oddech, głowa do góry i tańcz."]
 ];
 const RITUALS = [
-  ["Tiny ritual: three deep breaths and one secret smile.","Mały rytuał: trzy głębokie oddechy i jeden sekretny uśmiech."],
-  ["Tiny ritual: wiggle your toes inside your shoes, twice.","Mały rytuał: poruszaj palcami w butach, dwa razy."],
-  ["Tiny ritual: think of your favourite snack. Smile. Done.","Mały rytuał: pomyśl o ulubionej przekąsce. Uśmiechnij się. Gotowe."],
-  ["Tiny ritual: stand tall like a trophy for five seconds.","Mały rytuał: stań prosto jak puchar przez pięć sekund."],
-  ["Tiny ritual: whisper “I can do this” to your number card.","Mały rytuał: szepnij „dam radę” do swojego numeru startowego."],
-  ["Tiny ritual: one happy hop, wherever you are standing.","Mały rytuał: jeden wesoły podskok, gdziekolwiek stoisz."],
-  ["Tiny ritual: shake the nerves out of your hands like glitter.","Mały rytuał: strząśnij tremę z rąk jak brokat."],
-  ["Tiny ritual: picture your happiest dance moment. Keep it close.","Mały rytuał: przypomnij sobie najszczęśliwszy moment taneczny. Trzymaj go blisko."]
+  ["Three slow breaths: smell the flowers, blow out the candles, smile.","Trzy powolne oddechy: powąchaj kwiaty, zdmuchnij świeczki, uśmiechnij się."],
+  ["Wiggle your toes inside your shoes and tell them: we have got this.","Poruszaj palcami w butach i powiedz im: damy radę."],
+  ["Shoulders down, chin up, stand like a trophy for five seconds.","Ramiona w dół, głowa do góry, stań jak puchar przez pięć sekund."],
+  ["Smile at a friend backstage. Pass the courage on.","Uśmiechnij się do kogoś za kulisami. Podaj odwagę dalej."],
+  ["Think of your favourite step and do a tiny happy version of it.","Pomyśl o ulubionym kroku i zrób jego malutką, wesołą wersję."],
+  ["Have a drink of water. Brave dancers hydrate.","Napij się wody. Odważni tancerze piją wodę."],
+  ["Shake the nerves out of your hands like glitter.","Strząśnij tremę z rąk jak brokat."],
+  ["Whisper to your number card: let us dance.","Szepnij do swojego numeru startowego: tańczmy."],
+  ["Picture your happiest dance moment and keep it in your pocket.","Przypomnij sobie najszczęśliwszy moment taneczny i trzymaj go w kieszeni."],
+  ["One happy hop, wherever you are standing. There, nerves loosened.","Jeden wesoły podskok, gdziekolwiek stoisz. Proszę, trema poluzowana."],
+  ["Name three things you are proud of. Quietly counts.","Nazwij trzy rzeczy, z których jesteś dumna lub dumny. Po cichu też się liczy."],
+  ["Roll your shoulders, loosen your jaw, let the smile arrive.","Poruszaj ramionami, rozluźnij szczękę i pozwól, by uśmiech sam przyszedł."],
+  ["Tap your toes to an imaginary tune for ten seconds.","Postukaj palcami stóp do wyobrażonej melodii przez dziesięć sekund."],
+  ["Give yourself a tiny round of applause. You earned it already.","Zrób sobie małe brawa. Już na nie zasługujesz."],
+  ["Look for something sparkly and borrow a little of its shine.","Znajdź coś błyszczącego i pożycz trochę jego blasku."],
+  ["Think of someone who believes in you and carry them with you.","Pomyśl o kimś, kto w Ciebie wierzy, i zabierz tę osobę ze sobą w myślach."]
 ];
 const BLESS_T = {
   en:{ title:"Bless Your Number", sub:"The Feis Fairy blesses competitor numbers. Type yours, get courage.",
     label:"Your competitor number", btn:"✨ Bless my number", again:"Bless again",
     err:"Type your number first, digits only, like 247.",
-    shareText:"The Feis Fairy blessed my number at the Feis Fun Kit. Waiting for results just got a lot more fun!" },
+    fairy:"The Feis Fairy says…", ritualLabel:"Your tiny ritual", shareText:"The Feis Fairy blessed my number at the Feis Fun Kit. Waiting for results just got a lot more fun!" },
   pl:{ title:"Pobłogosław numer", sub:"Wróżka Feisu błogosławie numery startowe. Wpisz swój i zgarnij odwagę.",
     label:"Twój numer startowy", btn:"✨ Pobłogosław mój numer", again:"Pobłogosław jeszcze raz",
     err:"Najpierw wpisz swój numer, same cyfry, na przykład 247.",
-    shareText:"Wróżka Feisu pobłogosławiła mój numer w Feis Fun Kit. Czekanie na wyniki właśnie stało się o wiele fajniejsze!" }
+    fairy:"Wróżka Feisu mówi…", ritualLabel:"Twój mały rytuał", shareText:"Wróżka Feisu pobłogosławiła mój numer w Feis Fun Kit. Czekanie na wyniki właśnie stało się o wiele fajniejsze!" }
 };
 
 /* ---------- Co by było gdyby / Would You Rather ---------- */
@@ -376,8 +424,10 @@ function renderBless(){
     const blessing = L(BLESSINGS[Math.floor(rnd() * BLESSINGS.length)]).replace("{n}", M.num);
     const ritual = L(RITUALS[Math.floor(rnd() * RITUALS.length)]);
     M.card = [blessing, ritual];
-    html += '<div class="bless-card"><span class="bless-num">'+esc(M.num)+"</span>" +
-      "<p>"+esc(blessing)+"</p><p class=\"ritual\">"+esc(ritual)+"</p></div>" +
+    html += '<div class="bless-card"><p class="bless-fairy">🧚 '+esc(T2.fairy)+"</p>" +
+      '<span class="bless-num">'+esc(M.num)+"</span>" +
+      '<p class="bless-text">'+esc(blessing)+"</p>" +
+      '<div class="ritual-box"><span>'+esc(T2.ritualLabel)+"</span><p>"+esc(ritual)+"</p></div></div>" +
       shareRow(T2.shareText, T2.title, M.card);
   }
   html += "</section>";
