@@ -4,7 +4,7 @@
 
 Six funny Irish dancing games for dancers aged about 8–16 (parents and
 older dancers welcome too), made for the long wait for results at a feis.
-Polish and English throughout.
+English only.
 
 Play it: https://marseliaglx.github.io/feis-fun-kit/
 
@@ -14,16 +14,16 @@ Play it: https://marseliaglx.github.io/feis-fun-kit/
    dancers (Recall Royalty, Glitter Goblin, Sock Glue Guru, Treble Trouble
    take turns). Pick a dancer, play your funniest card, the judge rotates
    every round and sometimes that is you. First to 5 is Feis Champion.
-2. **Bless Your Number / Pobłogosław numer** — type your competitor number
+2. **Bless Your Number** — type your competitor number
    and the Feis Fairy blesses it with courage, sparkle and a tiny ritual.
    Number only: no name, no category. Share, copy or save the card.
-3. **Co by było gdyby / Would You Rather** — ten impossible feis choices
+3. **Would You Rather** — ten impossible feis choices
    with a playful pre-written split (not live votes) and a feis type result.
 4. **Feis Bingo** — a 5x5 tap card of things to spot in the hall.
    A full line is bingo, a full card is legend status.
-5. **Daily Card Prompt / Karta na dziś** — one prompt a day, chosen by the
+5. **Daily Card Prompt** — one prompt a day, chosen by the
    date, your funniest answer, a shareable result card.
-6. **Which Feis Mum Are You? / Jaką mamą feisową jesteś?** — six questions,
+6. **Which Feis Mum Are You?** — six questions,
    four results: Spreadsheet, Emergency Kit, Front Row, Car Park Coffee Mum.
 
 ## Safe by design

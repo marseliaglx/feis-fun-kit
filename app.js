@@ -25,53 +25,33 @@ const CHARACTERS = [
    by it, with randomness so no two games run the same. */
 const ROBOTS = [
   { name:"Recall Royalty", avatar:0, taste:"classic",
-    trait:{ en:"Overconfident. Already practising the victory speech.",
-            pl:"Pewna siebie do przesady. Już ćwiczy mowę zwycięzcy." },
+    trait:{ en:"Overconfident. Already practising the victory speech." },
     lines:{
-      submit:{ en:["I have already written my acceptance speech.","A future classic. Obviously.","The judges will frame this one."],
-               pl:["Mowa na wręczenie nagród już napisana.","Przyszły klasyk. To oczywiste.","Sędziowie oprawią to w ramkę."] },
-      judge:{ en:["I judge with grace, sparkle and total certainty.","Silence. Royalty is deciding."],
-              pl:["Oceniam z gracją, błyskiem i absolutną pewnością.","Cisza. Królewska Mość decyduje."] },
-      win:{ en:["Naturally. The crown fits.","I would like to thank my wig."],
-            pl:["Naturalnie. Korona pasuje.","Chciałabym podziękować mojej peruce."] },
-      lose:{ en:["A shocking plot twist. I demand a recount.","Even royalty has off days. Rare ones."],
-             pl:["Szokujący zwrot akcji. Żądam przeliczenia głosów.","Nawet królowe mają gorsze dni. Bardzo rzadko."] } } },
+      submit:{ en:["I have already written my acceptance speech.","A future classic. Obviously.","The judges will frame this one."] },
+      judge:{ en:["I judge with grace, sparkle and total certainty.","Silence. Royalty is deciding."] },
+      win:{ en:["Naturally. The crown fits.","I would like to thank my wig."] },
+      lose:{ en:["A shocking plot twist. I demand a recount.","Even royalty has off days. Rare ones."] } } },
   { name:"Glitter Goblin", avatar:2, taste:"absurd",
-    trait:{ en:"Chaotic energy, excessive sparkle, questionable wig decisions.",
-            pl:"Chaotyczna energia, za dużo brokatu, wątpliwe decyzje perukowe." },
+    trait:{ en:"Chaotic energy, excessive sparkle, questionable wig decisions." },
     lines:{
-      submit:{ en:["I threw glitter at the cards and this one stuck.","More sparkle. Always more sparkle.","My wig chose this card. I trust the wig."],
-               pl:["Rzuciłam brokatem w karty i ta się przykleiła.","Więcej błysku. Zawsze więcej błysku.","Peruka wybrała tę kartę. Ufam peruce."] },
-      judge:{ en:["The goblin senses maximum nonsense. Excellent.","Sparkle levels rising. Decision incoming."],
-              pl:["Goblin wyczuwa maksymalny absurd. Doskonale.","Poziom brokatu rośnie. Decyzja nadchodzi."] },
-      win:{ en:["GLITTER WINS AGAIN!","I am legally required to sparkle now."],
-            pl:["BROKAT ZNOWU WYGRYWA!","Teraz prawnie muszę błyszczeć."] },
-      lose:{ en:["Out-sparkled?! Impossible.","I shall add more glitter and return."],
-             pl:["Ktoś mnie przebłyszczał?! Niemożliwe.","Dodam więcej brokatu i wrócę."] } } },
+      submit:{ en:["I threw glitter at the cards and this one stuck.","More sparkle. Always more sparkle.","My wig chose this card. I trust the wig."] },
+      judge:{ en:["The goblin senses maximum nonsense. Excellent.","Sparkle levels rising. Decision incoming."] },
+      win:{ en:["GLITTER WINS AGAIN!","I am legally required to sparkle now."] },
+      lose:{ en:["Out-sparkled?! Impossible.","I shall add more glitter and return."] } } },
   { name:"Sock Glue Guru", avatar:1, taste:"sarcastic",
-    trait:{ en:"Treats every situation with unnecessary seriousness.",
-            pl:"Traktuje każdą sytuację z niepotrzebną powagą." },
+    trait:{ en:"Treats every situation with unnecessary seriousness." },
     lines:{
-      submit:{ en:["I have meditated. The glue has spoken.","A measured choice. Unlike your sock situation.","Stillness. Then, a card."],
-               pl:["Medytowałem. Klej przemówił.","Przemyślany wybór. Inaczej niż Twoja sytuacja ze skarpetkami.","Spokój. A potem karta."] },
-      judge:{ en:["I shall judge as the glue judges: firmly.","Deep breath. The guru deliberates."],
-              pl:["Osądzę tak, jak osądza klej: stanowczo.","Głęboki wdech. Guru się naradza."] },
-      win:{ en:["The glue holds. As foretold.","Balance is restored. Socks remain attached."],
-            pl:["Klej trzyma. Jak przepowiedziano.","Równowaga przywrócona. Skarpetki wciąż na miejscu."] },
-      lose:{ en:["Even glue lets go sometimes. Profound.","A lesson. I shall glue it to my heart."],
-             pl:["Nawet klej czasem puszcza. Głębokie.","Lekcja. Przykleję ją do serca."] } } },
+      submit:{ en:["I have meditated. The glue has spoken.","A measured choice. Unlike your sock situation.","Stillness. Then, a card."] },
+      judge:{ en:["I shall judge as the glue judges: firmly.","Deep breath. The guru deliberates."] },
+      win:{ en:["The glue holds. As foretold.","Balance is restored. Socks remain attached."] },
+      lose:{ en:["Even glue lets go sometimes. Profound.","A lesson. I shall glue it to my heart."] } } },
   { name:"Treble Trouble", avatar:1, taste:"absurd",
-    trait:{ en:"Unpredictable, competitive and mischievous.",
-            pl:"Nieprzewidywalny, ambitny i psotny." },
+    trait:{ en:"Unpredictable, competitive and mischievous." },
     lines:{
-      submit:{ en:["No plan. Pure treble energy.","I picked this at double speed.","Trouble has entered the chat. The dance chat."],
-               pl:["Żadnego planu. Czysta energia treble.","Wybrałem to w podwójnym tempie.","Kłopoty wchodzą na scenę. Taneczną scenę."] },
-      judge:{ en:["Judge Trouble presiding. Expect chaos.","I will pick the one that made me snort."],
-              pl:["Przewodniczy sędzia Kłopot. Spodziewajcie się chaosu.","Wybiorę tę, przy której parsknąłem śmiechem."] },
-      win:{ en:["Treble trouble, double bubble!","Too fast to catch, too funny to beat."],
-            pl:["Treble trouble, podwójna zabawa!","Za szybki, żeby złapać, za śmieszny, żeby pokonać."] },
-      lose:{ en:["Out-troubled. Respect.","I demand a dance-off. Immediately."],
-             pl:["Przepsocony. Szacunek.","Żądam pojedynku tanecznego. Natychmiast."] } } }
+      submit:{ en:["No plan. Pure treble energy.","I picked this at double speed.","Trouble has entered the chat. The dance chat."] },
+      judge:{ en:["Judge Trouble presiding. Expect chaos.","I will pick the one that made me snort."] },
+      win:{ en:["Treble trouble, double bubble!","Too fast to catch, too funny to beat."] },
+      lose:{ en:["Out-troubled. Respect.","I demand a dance-off. Immediately."] } } }
 ];
 
 const T = {
@@ -106,38 +86,6 @@ const T = {
     shareText:"I just played Recall Me Maybe, the Irish dancing card game vs robot dancers. Waiting for results just got a lot more fun!",
     copied:"Copied! Send it to a dance friend.",
     foot:"Safe by design: no accounts, no chat, no typing, nothing collected. Just cards and robots."
-  },
-  pl: {
-    title:"Recall Me Maybe", edition:"Edycja Robotów",
-    tagline:"Czekanie na wyniki właśnie stało się o wiele fajniejsze.",
-    howTitle:"Jak grać",
-    how:["Wybierz swoją tancerkę lub tancerza","Zagraj najśmieszniejszą kartę","Sędzia wybiera zwycięzcę. Kto pierwszy zdobędzie 5 punktów, wygrywa!"],
-    pickDancer:"Kim jesteś dzisiaj?",
-    pickSub:"Dotknij tancerza. Bez pisania, bez zapisywania się, po prostu graj.",
-    meetRobots:"Twoi robotyczni rywale",
-    start:"Zacznij grę",
-    you:"Ty", robot:"robot",
-    round:"Runda", firstTo:"Wygrywa, kto pierwszy zdobędzie "+WIN_SCORE+" punktów",
-    promptTag:"Karta hasła",
-    youJudge:"Ty jesteś sędzią! 👑",
-    youJudgeSub:"Roboty zagrały swoje karty. Dotknij najśmieszniejszej.",
-    judgeIs:n=>n+" jest sędzią 👑",
-    pickCard:"Wybierz swoją najśmieszniejszą kartę",
-    pickSub:n=>n+" wybierze zwycięzcę. Rozśmiesz sędziego!",
-    thinking:"Roboty wybierają…",
-    revealing:"Karty na stół!",
-    winnerIs:n=>n+" wygrywa rundę! 🎉",
-    yourCard:"Twoja karta",
-    nextRound:"Następna runda",
-    championYou:"Jesteś Mistrzynią / Mistrzem Feisu! 🏆",
-    championRobot:n=>n+" to Mistrz Feisu! 🏆",
-    champSubYou:"Roboty żądają rewanżu. Oczywiście.",
-    champSubRobot:"Tak blisko! Roboty tańczą zwycięskiego jiga.",
-    playAgain:"Zagraj jeszcze raz", changeDancer:"Zmień tancerza",
-    share:"Udostępnij grę",
-    shareText:"Właśnie zagrałam/zagrałem w Recall Me Maybe, grę karcianą o tańcu irlandzkim przeciwko robotom-tancerzom. Czekanie na wyniki właśnie stało się o wiele fajniejsze!",
-    copied:"Skopiowane! Wyślij znajomej tancerce albo znajomemu tancerzowi.",
-    foot:"Bezpieczna z założenia: żadnych kont, czatu ani pisania, nic nie zbieramy. Tylko karty i roboty."
   }
 };
 
@@ -184,49 +132,6 @@ const PROMPTS = {
   "My dance teacher can spot _____ from three halls away.",
   "And the award for most dramatic feis moment goes to _____.",
   "The best part of the whole day was _____."
- ],
- "pl": [
-  "Prawdziwy powód, dla którego wyniki trwają cztery godziny, to _____.",
-  "Moja peruka widziała już wszystko. Głównie _____.",
-  "Nic tak nie mówi „poranek na feisie” jak _____.",
-  "Sędzia się do mnie uśmiechnął, co na pewno oznacza _____.",
-  "Od razu było wiadomo, że to będzie długi dzień, gdy _____.",
-  "Moja tajna broń na scenie to _____.",
-  "Zapomnij o pucharze. Tu naprawdę chodzi o _____.",
-  "Najtrudniejsze w tańcu irlandzkim to nie kroki. To _____.",
-  "Gdyby moja torba taneczna umiała mówić, skarżyłaby się na _____.",
-  "Trema? Nie znam. Mam za to _____.",
-  "Lista recall już wisi, a ja czuję _____.",
-  "Mina mojej nauczycielki po zapomnianym kroku mówiła _____.",
-  "Feis bez _____ to tylko bardzo droga drzemka.",
-  "Parking o 6 rano pachnie _____.",
-  "Ćwiczę uśmiech przed lustrem, aż wygląda jak _____.",
-  "Ta jedna mama w pierwszym rzędzie działa wyłącznie na _____.",
-  "Moje twarde buty brzmią jak _____.",
-  "Półka z pucharami w domu to głównie _____.",
-  "Gdy muzyka zaczyna za szybko, zamieniam się w _____.",
-  "Nic tak nie uczy pokory jak _____.",
-  "Mój rytuał przed wyjściem na scenę obejmuje _____.",
-  "Pani ze sklepu z perukami poznaje mnie po _____.",
-  "Gdyby taniec irlandzki był sportem olimpijskim, komentatorzy mówiliby _____.",
-  "Ten feis udało się przetrwać dzięki _____.",
-  "Garderoba o 7 rano to właściwie _____.",
-  "Mój numer startowy trzyma się na nadziei i _____.",
-  "Babcia myśli, że taniec irlandzki to po prostu _____.",
-  "Moja mina podczas treble reela to _____.",
-  "Ktoś przyniósł na feis _____ i szczerze mówiąc, geniusz.",
-  "Moja strategia startowa to 10% treningu i 90% _____.",
-  "Długopis sędziego przestał się ruszać. To oznacza _____.",
-  "Medal można oddać za _____.",
-  "Przyjaźnie z feisów buduje się na _____.",
-  "Prawdziwe mistrzostwa to przetrwanie _____.",
-  "Moje skarpetki mają więcej kleju niż _____.",
-  "Gdy w końcu trafię ten klik, to _____.",
-  "Hotelowe śniadanie przed wielkimi zawodami to _____.",
-  "Nikt mnie nie ostrzegł przed _____.",
-  "Moja nauczycielka tańca wypatrzy _____ z odległości trzech hal.",
-  "A nagrodę za najbardziej dramatyczny moment feisu dostaje _____.",
-  "Najlepsza część całego dnia to _____."
  ]
 };
 const ANSWERS = {
@@ -311,88 +216,6 @@ const ANSWERS = {
   "the long drive home with a medal on the dashboard",
   "confidence borrowed from my teacher",
   "the best four hours of my week, honestly"
- ],
- "pl": [
-  "peruka większa niż dziecko, które ją nosi",
-  "klej do skarpet w miejscach, gdzie klej nigdy nie powinien być",
-  "wyniki, które przyjdą jakoś w przyszłym tygodniu",
-  "tata śpiący na siedząco, wciąż z kawą w ręku",
-  "samoopalacz na białej sukience, pięć minut przed sceną",
-  "budzik o 5 rano, od którego wszystko się zaczęło",
-  "uśmiech trzymany tak długo, że policzki złożyły skargę",
-  "lista recall i czysta panika",
-  "twarde buty brzmiące jak gradobicie",
-  "nauczycielka licząca całą duszą",
-  "przebieranie się na parkingu",
-  "awaryjne wsuwki, zawsze awaryjne wsuwki",
-  "numer startowy przypięty przez trzy warstwy nadziei",
-  "mama z pierwszego rzędu filmująca jak olimpiadę",
-  "treble reel w podwójnym tempie",
-  "brokat. Tyle brokatu.",
-  "zapach lakieru do włosów i ambicji",
-  "medal wielkości talerza obiadowego",
-  "skarpetki, które widziały już wszystko",
-  "tajemnicze małe kiwnięcie sędziego",
-  "awaria peruki w toalecie",
-  "śniadanie zjedzone w jadącym samochodzie",
-  "ogrzewanie hali ustawione na tropiki",
-  "strój droższy niż rodzinny samochód",
-  "kliki, które prawie się udały",
-  "najdłuższe cztery godziny w Irlandii",
-  "babcia klaszcząca dumnie nie w rytm",
-  "makijaż sceniczny robiony przy latarce",
-  "podłoga garderoby, morze toreb tanecznych",
-  "czysta, błyszcząca pewność siebie",
-  "zagubiony but znaleziony w cudzej torbie",
-  "sędzia piszący powieść o moim reelu",
-  "uśmiech mówiący: trening był, na pewno",
-  "rozgrzewkowe skoki na hotelowym korytarzu",
-  "kolejka do namiotu z opalaniem, kolejka przeznaczenia",
-  "puchar wyższy niż jego właściciel",
-  "zestaw ratunkowy mamy: plastry, agrafki, przekąski, odwaga",
-  "muzyka, która zaczęła się zdecydowanie za wcześnie",
-  "peruka z własnym kodem pocztowym",
-  "łzy, potem medal, potem frytki",
-  "postój na stacji benzynowej o 6 rano",
-  "marsz po frytki jak po złoto",
-  "klej do skarpet na palcach, sukience i duszy",
-  "konferansjer budujący napięcie jak zwiastun filmu",
-  "spódnica treningowa z energią głównej bohaterki",
-  "nauczycielka odliczająca bezgłośnie z boku",
-  "hala, w której słychać każdy klik",
-  "ceremonia medalowa dłuższa niż samo tańczenie",
-  "czyste szczęście i bardzo dobra peruka",
-  "przyjaciółka, która poprawia Ci numer bez pytania",
-  "drzemka między tańcami, w pełnym stroju",
-  "zapach samoopalacza i zwycięstwa",
-  "mama tancerki z arkuszem kalkulacyjnym",
-  "krok ćwiczony 400 razy, a i tak wymyślony na żywo",
-  "loczek, który uciekł i wybrał wolność",
-  "oklaski całej mojej szkoły",
-  "torba na feis spakowana jak zestaw przetrwania",
-  "sędzia, który widzi mój reel w snach",
-  "śniadanie, drugie śniadanie i przekąski feisowe",
-  "klamra twardego buta z własnym zdaniem",
-  "powrót samochodem do domu, sen w peruce",
-  "zdjęcie, na którym wszyscy mrugnęli, tylko nie ja",
-  "mistrzostwo świata w czekaniu",
-  "klej, brokat i czysta determinacja",
-  "uniesiona brew nauczycielki, brew zagłady",
-  "moment, gdy muzyka stanęła, a taniec trwał dalej",
-  "sukienka błyszcząca z kosmosu",
-  "kolejka do toalety w czasie wyników",
-  "moje szczęśliwe skarpetki, nieprane od ostatniego feisu",
-  "recall zupełnie znikąd",
-  "cała hala wstrzymująca oddech przy jednym kliku",
-  "mama spakowana na każdą możliwą awarię",
-  "zapach frytek w najgorszym możliwym momencie",
-  "stojak na perukę, który podróżuje lepiej niż ja",
-  "czysta radość w różowej spódnicy",
-  "kartka z wynikami, którą wszyscy fotografują naraz",
-  "koleżanka z tańca pożyczająca lakier do włosów",
-  "długa droga do domu z medalem na desce rozdzielczej",
-  "pewność siebie pożyczona od nauczycielki",
-  "najlepsze cztery godziny mojego tygodnia, szczerze"
  ]
 };
 /* Humour type per answer index: absurd / sarcastic / classic feis joke.
@@ -405,7 +228,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const pick = a => a[Math.floor(Math.random()*a.length)];
 
-let lang = (navigator.language||"en").toLowerCase().startsWith("pl") ? "pl" : "en";
+const lang = "en"; /* English only */
 const t = () => T[lang];
 let timers = [];
 const later = (fn,ms) => timers.push(setTimeout(fn,ms));
@@ -517,8 +340,6 @@ function reactionHtml(){
 }
 
 function render(){
-  $("#langEn").classList.toggle("on", lang==="en");
-  $("#langPl").classList.toggle("on", lang==="pl");
   document.documentElement.lang = lang;
   $("#footNote").textContent = view === "robot" ? t().foot : gt().foot;
   const hb = $("#headHome");
@@ -641,6 +462,4 @@ function shareGame(){
 }
 const headHomeBtn = $("#headHome");
 if(headHomeBtn) headHomeBtn.onclick = ()=>{ clearTimers(); view = "home"; M = null; render(); window.scrollTo(0,0); };
-$("#langEn").onclick = ()=>{ lang="en"; render(); };
-$("#langPl").onclick = ()=>{ lang="pl"; render(); };
 render();
