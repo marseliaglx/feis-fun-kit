@@ -1,8 +1,7 @@
 "use strict";
 /* Feis Fun Kit — the other five games + home menu.
-   Entirely client-side, memory only: no accounts, no server, no storage,
-   no tracking, no personal data. The only input anywhere is the
-   competitor number in Bless Your Number (digits only, never stored).
+   Entirely client-side: no accounts, game backend or tracking.
+   Bingo stores board progress locally; the optional competitor number stays in memory.
    English only. */
 
 const L = v => Array.isArray(v) ? v[0] : v;
@@ -19,27 +18,29 @@ const seedFrom = s => { let h = 2166136261; for(const c of String(s)){ h ^= c.ch
 
 const GT = {
   en:{ tagline:"Waiting for results just got a lot more fun.",
-    heroLine:"You have done the brave part. Now breathe, smile, and play for a minute while the results take their sweet time.",
-    pick:"Pick a game, superstar. No sign-up, no typing your name, just tap and play.",
+    heroLine:"You’ve done the brave part. Take a breath and enjoy a little game.",
+    pick:"Pick a game. No sign-up needed.",
     cheer:["Brave feet, happy heart. You belong here.","Kind dancers shine the brightest.","One breath, one smile, one little game."],
     allGames:"All games", back:"← All games",
     share:"Share", copy:"Copy", save:"Save card", copied:"Copied!",
     again:"Play again", newCard:"New card", next:"Next",
-    foot:"Made with love for dancers and the people who cheer for them. Safe by design: no accounts, no chat, nothing collected. Just games, courage and sparkle." }
+    foot:"Made with love for dancers and their cheer squads. No accounts, chat or advertising." }
 };
 const gt = () => GT[lang];
 
 const MENU = [
-  { id:"robot", emoji:"🤖", tone:"pink", time:"⏱ 3 minutes", title:"Recall Me Maybe",
-    blurb:"Out-funny three robot dancers. First to 5 is champion!" },
+  { id:"robot", emoji:"🤖", tone:"pink", time:"⏱ 1–5+ min", title:"Recall Me Maybe",
+    blurb:"Out-funny three robots. Quick or classic game." },
   { id:"bless", emoji:"✨", tone:"butter", time:"⏱ 30 seconds", title:"Bless Your Number",
-    blurb:"A pocketful of courage from the Feis Fairy, just for your number." },
+    blurb:"A pocketful of courage. Number optional." },
   { id:"wyr", emoji:"🤔", tone:"lav", time:"⏱ 1 minute", title:"Would You Rather",
     blurb:"Ten impossible feis choices. Trust your gut, giggle, repeat." },
   { id:"bingo", emoji:"🎯", tone:"mint", time:"⏱ All day", title:"Feis Bingo",
     blurb:"Spot the hall classics, tap them off, shout bingo!" },
-  { id:"daily", emoji:"🃏", tone:"sky", time:"⏱ 1 minute", title:"Daily Card Prompt",
-    blurb:"Today's prompt, your funniest answer. A tiny daily win." },
+  { id:"daily", emoji:"🃏", tone:"sky", time:"⏱ 1 minute", title:"Daily Feis Giggle",
+    blurb:"A fresh joke and a little challenge each day." },
+  { id:"memory", emoji:"🧩", tone:"mint", time:"⏱ 2 minutes", title:"Feis Memory Match", blurb:"Flip cards and find six matching pairs." },
+  { id:"personality", emoji:"🌟", tone:"lav", time:"⏱ 1 minute", title:"Your Feis Personality", blurb:"Discover your dancer superpower." },
   { id:"mum", emoji:"💐", tone:"peach", time:"⏱ 1 minute", title:"Which Feis Mum Are You?",
     blurb:"Six questions, one very accurate, very loving result." }
 ];
@@ -94,53 +95,53 @@ const RITUALS = [
   "Think of someone who believes in you and carry them with you."
 ];
 const BLESS_T = {
-  en:{ title:"Bless Your Number", sub:"The Feis Fairy blesses competitor numbers. Type yours, get courage.",
-    label:"Your competitor number", btn:"✨ Bless my number", again:"Bless again",
-    err:"Type your number first, digits only, like 247.",
-    fairy:"The Feis Fairy says…", ritualLabel:"Your tiny ritual", shareText:"The Feis Fairy blessed my number at the Feis Fun Kit. Waiting for results just got a lot more fun!" }
+  en:{ title:"Bless Your Number", sub:"A little encouragement from the Feis Fairy. No number needed.",
+    label:"Competitor number (optional, shown only here)", btn:"✨ Give me courage", again:"Another blessing",
+    err:"Use up to six digits, or leave this blank.",
+    fairy:"The Feis Fairy says…", ritualLabel:"Your tiny ritual", shareText:"A little courage from the Feis Fairy at Feis Fun Kit!" }
 };
 
 /* ---------- Would You Rather ---------- */
-/* split = playful pre-written % choosing A. Not live votes, and the UI says so. */
+/* Two playful choices and friendly reactions. */
 const WYR = [
   { a:"Dance first and get it over with",
-    b:"Dance last and watch everyone else", split:58,
+    b:"Dance last and watch everyone else",
     lineA:"Brave. First on, first to the snack table.",
     lineB:"Smart. Free scouting report, extra nerves included." },
   { a:"A wig that never moves",
-    b:"Socks that never slide down", split:64,
+    b:"Socks that never slide down",
     lineA:"Wig security above all. The Fairy approves.",
     lineB:"Sock glue manufacturers just felt a disturbance." },
   { a:"Results in five minutes",
-    b:"A whole extra hour with your dance friends", split:71,
+    b:"A whole extra hour with your dance friends",
     lineA:"Five minutes?! The hall would faint from shock.",
     lineB:"Friendship over suspense. Very feis of you." },
   { a:"Perfect clicks every time",
-    b:"A smile that never aches", split:77,
+    b:"A smile that never aches",
     lineA:"Click click click. The hall echoes your name.",
     lineB:"Cheeks saved. A true professional choice." },
   { a:"Dance in soft shoes all day",
-    b:"Dance in hard shoes all day", split:83,
+    b:"Dance in hard shoes all day",
     lineA:"Cloud feet. Your toes send their thanks.",
     lineB:"Loud and proud. The floor fears you now." },
   { a:"Know the recall list instantly",
-    b:"Be surprised with everyone else", split:69,
+    b:"Be surprised with everyone else",
     lineA:"No suspense, no drama, just snacks sooner.",
     lineB:"The gasp with your friends is half the fun." },
   { a:"A dress with even more sparkle",
-    b:"A dress with pockets for snacks", split:46,
+    b:"A dress with pockets for snacks",
     lineA:"Visible from space. As it should be.",
     lineB:"Pockets! A revolution in feis fashion." },
   { a:"Warm up in a quiet corner",
-    b:"Warm up in the middle of the chaos", split:52,
+    b:"Warm up in the middle of the chaos",
     lineA:"Peace, focus, and one suspiciously calm dancer.",
     lineB:"Chaos is just energy with glitter on it." },
   { a:"Your teacher counts from the side",
-    b:"Your mum films from the front row", split:61,
+    b:"Your family cheers from the front row",
     lineA:"The counts carry you like a tiny orchestra.",
-    lineB:"Front-row mum: part camera, part cheerleader." },
+    lineB:"Front-row cheer squad: loud and proud." },
   { a:"Chips after dancing",
-    b:"Ice cream after dancing", split:57,
+    b:"Ice cream after dancing",
     lineA:"The classic feis reward. Salt heals all.",
     lineB:"Sweet victory, literally." }
 ];
@@ -157,14 +158,13 @@ const WYR_TYPES = [
 const WYR_T = {
   en:{ title:"Would You Rather", sub:"Ten impossible feis choices. Tap one!",
     of:(i,n)=>"Choice "+i+" of "+n,
-    splitNote:"The totally official-ish split, pre-written by the Feis Fairy. Not live votes!",
-    pickedA:p=>p+"% picked this one", result:"Your feis type is…",
+    result:"Your feis type is…",
     shareText:"I played Would You Rather, feis edition, at the Feis Fun Kit!" }
 };
 
 /* ---------- Feis Bingo ---------- */
 const BINGO_ITEMS = [
-  "A wig bigger than its dancer",
+  "A wig sparkling under the lights",
   "Someone asleep upright",
   "Emergency bobby pins",
   "A dad holding three coffees",
@@ -172,20 +172,20 @@ const BINGO_ITEMS = [
   "A lost shoe hunt",
   "Sock glue emergency",
   "A trophy taller than a child",
-  "Front-row filming mum",
+  "A family cheering from their seats",
   "Warm-up in a corridor",
   "A number pinned with hope",
   "Chips before results",
   "A teacher counting silently",
   "Hairspray cloud",
-  "A medal selfie",
+  "A medal celebration",
   "The recall gasp",
   "A dress that sparkles from space",
   "Breakfast in the car story",
   "A grandma clapping proudly",
   "Dance bag survival kit",
   "A click everyone heard",
-  "Results sheet photo crowd",
+  "A crowd waiting for results",
   "A nap in full costume",
   "Lucky socks",
   "A wig stand travelling in style",
@@ -197,16 +197,9 @@ const BINGO_ITEMS = [
 ];
 const BINGO_T = {
   en:{ title:"Feis Bingo", sub:"Tap each thing when you spot it in the hall. A full line wins!",
-    free:"FREE", spotted:(n)=>n+" of 25 spotted",
+    free:"FREE", spotted:(n)=>n+" of 24 spotted",
     line:"🎉 BINGO! A full line!", full:"🏆 FULL HOUSE! Hall legend!",
     shareText:"I played Feis Bingo at the Feis Fun Kit. Waiting for results just got a lot more fun!" }
-};
-
-/* ---------- Daily Card Prompt ---------- */
-const DAILY_T = {
-  en:{ title:"Daily Card Prompt", sub:"Today's prompt, chosen by the date. Pick your funniest answer!",
-    tag:"Today's prompt", pick:"Pick your funniest card", result:"Your card of the day",
-    shareText:"I played today's Daily Card Prompt at the Feis Fun Kit!" }
 };
 
 /* ---------- Which Feis Mum Are You ---------- */
@@ -216,7 +209,7 @@ const MUM_TYPES = {
   kit:{ name:"Emergency Kit Mum",
     desc:"Bobby pins, plasters, spare socks, courage: if it exists, it is in your bag. Other mums find you in a crisis." },
   front:{ name:"Front Row Mum",
-    desc:"Camera ready, heart louder than the hard shoes. Your dancer can spot your smile from the stage." },
+    desc:"Heart louder than the hard shoes. Your dancer can spot your smile from the stage." },
   coffee:{ name:"Car Park Coffee Mum",
     desc:"Calm, caffeinated, undefeated by 5am alarms. You bring the chill the whole hall borrows." }
 };
@@ -229,7 +222,7 @@ const MUM_Q = [
   { q:"Your dance bag contains…",
     o:[["A printed schedule, highlighted", "sheet"],
        ["Everything. Literally everything.", "kit"],
-       ["A camera and spare batteries", "front"],
+       ["A big smile and spare tissues", "front"],
        ["Snacks and a travel mug", "coffee"]] },
   { q:"Results are running two hours late. You…",
     o:[["Recalculate everyone's timings", "sheet"],
@@ -249,7 +242,7 @@ const MUM_Q = [
   { q:"After the feis, you celebrate with…",
     o:[["Updating the results spreadsheet", "sheet"],
        ["Restocking the emergency kit", "kit"],
-       ["Posting the proudest photo", "front"],
+       ["Sharing a proud moment together", "front"],
        ["Coffee. A big one. Sitting down.", "coffee"]] }
 ];
 const MUM_T = {
@@ -259,10 +252,8 @@ const MUM_T = {
 };
 
 /* ---------- shared bits ---------- */
-let M = null; /* mini-game state, memory only */
-function backHtml(){
-  return '<button class="btn ghost small" id="homeBtn" type="button">'+esc(gt().back)+"</button>";
-}
+let M = null; /* mini-game state; Bingo persists only game progress */
+function backHtml(){ return ""; }
 function bindBack(){
   const b = $("#homeBtn"); if(b) b.onclick = ()=>{ clearTimers(); view = "home"; M = null; render(); };
 }
@@ -289,23 +280,23 @@ function bindShare(text, cardTitle, cardLines){
   if(sv) sv.onclick = ()=>saveCard(cardTitle, cardLines);
 }
 function saveCard(title, lines){
-  const c = document.createElement("canvas"); c.width = 900; c.height = 1100;
+  const c = document.createElement("canvas"); c.width = 900; c.height = 1500;
   const x = c.getContext("2d");
-  const grad = x.createLinearGradient(0,0,900,1100);
+  const grad = x.createLinearGradient(0,0,900,1500);
   grad.addColorStop(0,"#ffe3ef"); grad.addColorStop(.55,"#ece8ff"); grad.addColorStop(1,"#dcf7f0");
   x.fillStyle = grad; x.fillRect(0,0,900,1100);
   x.fillStyle = "#ffffff";
-  x.beginPath(); x.roundRect(60,60,780,980,48); x.fill();
+  x.beginPath(); x.roundRect(60,60,780,1380,48); x.fill();
   x.fillStyle = "#ff5fa2"; x.textAlign = "center";
   x.font = "800 44px system-ui, sans-serif";
   x.fillText("✦ Feis Fun Kit", 450, 170);
   x.fillStyle = "#3a2b4f"; x.font = "800 56px system-ui, sans-serif";
   wrapText(x, title, 450, 280, 700, 68);
   x.font = "600 40px system-ui, sans-serif"; x.fillStyle = "#5b4a78";
-  let y = 520;
+  let y = 410;
   lines.forEach(line=>{ y = wrapText(x, line, 450, y, 700, 54) + 36; });
   x.fillStyle = "#8b7cf6"; x.font = "700 32px system-ui, sans-serif";
-  x.fillText("marseliaglx.github.io/feis-fun-kit", 450, 980);
+  x.fillText("marseliaglx.github.io/feis-fun-kit", 450, 1400);
   const a = document.createElement("a");
   a.download = "feis-fun-kit-card.png";
   a.href = c.toDataURL("image/png");
@@ -325,17 +316,14 @@ function wrapText(x, text, cx, y, maxW, lh){
 /* ---------- home menu ---------- */
 function renderHome(){
   const app = $("#app");
-  const cheer = gt().cheer[new Date().getDate() % gt().cheer.length];
+  
   app.innerHTML =
     '<section class="splash">' +
-    '<div class="sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>' +
-    '<p class="splash-kicker">✨ For dancers, mums, dads and cheer squads ✨</p>' +
     "<h1>Feis Fun Kit</h1>" +
     '<p class="splash-tag">'+esc(gt().tagline)+"</p>" +
     '<div class="trio splash-trio">' +
     DANCERS.map((d,i)=>'<img src="'+d+'" alt="Kawaii Irish dancer '+(i+1)+'">').join("") + "</div>" +
     '<p class="splash-line">'+esc(gt().heroLine)+"</p>" +
-    '<p class="cheer-strip">💖 '+esc(cheer)+"</p>" +
     '<p class="splash-pick">'+esc(gt().pick)+"</p></section>" +
     '<div class="menu">' + MENU.map(g=>
       '<button class="menu-card tone-'+g.tone+'" type="button" data-g="'+g.id+'">' +
@@ -344,9 +332,9 @@ function renderHome(){
       "<strong>"+esc(g.title)+"</strong><span class=\"menu-blurb\">"+esc(g.blurb)+"</span>" +
       '<span class="menu-go">Play →</span></button>'
     ).join("") + "</div>" +
-    '<p class="splash-foot-note">🌈 No accounts, no chat, nothing collected. Just tap, play, and keep that smile warm.</p>';
+    '';
   app.querySelectorAll(".menu-card").forEach(b=>b.onclick=()=>{
-    view = b.dataset.g; M = null; clearTimers(); render();
+    view = b.dataset.g; M = null; G = null; clearTimers(); render();
     window.scrollTo(0,0);
   });
 }
@@ -358,13 +346,15 @@ function renderMini(){
   if(view === "bingo") return renderBingo();
   if(view === "daily") return renderDaily();
   if(view === "mum") return renderMum();
+  if(view === "memory") return renderMemory();
+  if(view === "personality") return renderPersonality();
   view = "home"; renderHome();
 }
 
 /* Bless Your Number */
 function renderBless(){
   const T2 = BLESS_T[lang], app = $("#app");
-  if(!M) M = { num:"", reroll:0, blessed:false, err:false };
+  if(!M) M = { num:"", seed: Math.floor(Math.random()*4294967296), reroll:0, blessed:false, err:false };
   let html = gameHead("✨", T2.title, T2.sub) +
     '<section class="panel bless-panel">' +
     '<img class="bless-dancer" src="'+DANCERS[2]+'" alt="">' +
@@ -374,12 +364,12 @@ function renderBless(){
     (M.err ? '<p class="err">'+esc(T2.err)+"</p>" : "") +
     '<button class="btn" id="blessBtn" type="button">'+esc(M.blessed ? T2.again : T2.btn)+"</button>";
   if(M.blessed){
-    const rnd = seededRand(seedFrom(M.num) + M.reroll * 7919);
-    const blessing = L(BLESSINGS[Math.floor(rnd() * BLESSINGS.length)]).replace("{n}", M.num);
+    const rnd = seededRand(M.seed + M.reroll * 7919);
+    const blessing = L(BLESSINGS[Math.floor(rnd() * BLESSINGS.length)]).replace(/Dear number \{n\}/g,"Dear dancer").replace(/Number \{n\}/g,"Brave dancer").replace(/number \{n\}/g,"this dancer");
     const ritual = L(RITUALS[Math.floor(rnd() * RITUALS.length)]);
     M.card = [blessing, ritual];
     html += '<div class="bless-card"><p class="bless-fairy">🧚 '+esc(T2.fairy)+"</p>" +
-      '<span class="bless-num">'+esc(M.num)+"</span>" +
+      (M.num ? '<span class="bless-num">'+esc(M.num)+"</span>" : "") +
       '<p class="bless-text">'+esc(blessing)+"</p>" +
       '<div class="ritual-box"><span>'+esc(T2.ritualLabel)+"</span><p>"+esc(ritual)+"</p></div></div>" +
       shareRow(T2.shareText, T2.title, M.card);
@@ -388,11 +378,12 @@ function renderBless(){
   app.innerHTML = html;
   bindBack();
   const input = $("#numInput");
+  input.addEventListener("keydown", e=>{if(e.key==="Enter") $("#blessBtn").click();});
   input.oninput = ()=>{ input.value = input.value.replace(/\D/g,"").slice(0,6); };
   $("#blessBtn").onclick = ()=>{
     const v = input.value.trim();
-    if(!/^\d{1,6}$/.test(v)){ M.err = true; M.blessed = false; render(); return; }
-    if(M.blessed && v === M.num) M.reroll += 1; else M.reroll = 0;
+    if(!/^\d{0,6}$/.test(v)){ M.err = true; M.blessed = false; render(); return; }
+    if(M.blessed) M.reroll += 1;
     M.num = v; M.err = false; M.blessed = true; render();
   };
   if(M.blessed) bindShare(T2.shareText, T2.title, M.card);
@@ -423,11 +414,7 @@ function renderWyr(){
     '<span class="wyr-or">or</span>' +
     '<button class="wyr-card b'+(M.picked==="b"?" picked":"")+'" type="button" data-p="b" '+(M.picked?"disabled":"")+">"+esc(L(q.b))+"</button></div>";
   if(M.picked){
-    const pctA = q.split, pctB = 100 - q.split;
-    html += '<div class="split-bar"><span class="split-a" style="width:'+pctA+'%">'+pctA+'%</span>' +
-      '<span class="split-b" style="width:'+pctB+'%">'+pctB+"%</span></div>" +
-      '<p class="tiny">'+esc(T2.splitNote)+"</p>" +
-      '<p class="reaction">💬 '+esc(L(M.picked==="a" ? q.lineA : q.lineB))+"</p>" +
+    html +=       '<p class="reaction">💬 '+esc(L(M.picked==="a" ? q.lineA : q.lineB))+"</p>" +
       '<button class="btn mint" id="nextBtn" type="button">▶ '+esc(gt().next)+"</button>";
   }
   app.innerHTML = html; bindBack();
@@ -448,22 +435,27 @@ function bingoLines(marked){
   lines.push([0,6,12,18,24]); lines.push([4,8,12,16,20]);
   return lines.filter(line=>line.every(i=>marked[i]));
 }
+const BINGO_KEY="feis-fun-kit.bingo.v1";
+let bingoCache=null;
+function saveBingo(){bingoCache=M;try{localStorage.setItem(BINGO_KEY,JSON.stringify(M))}catch{}}
+function loadBingo(){if(bingoCache)return bingoCache;try{const b=JSON.parse(localStorage.getItem(BINGO_KEY));if(b&&Array.isArray(b.items)&&b.items.length===25&&b.items[12]===-1&&new Set(b.items).size===25&&b.items.every((v,i)=>i===12||Number.isInteger(v)&&v>=0&&v<BINGO_ITEMS.length)&&Array.isArray(b.marked)&&b.marked.length===25&&b.marked.every(v=>typeof v==="boolean")&&b.marked[12])return(bingoCache=b);}catch{}return null;}
 function renderBingo(){
   const T2 = BINGO_T[lang], app = $("#app");
+  if(!M) M=loadBingo();
   if(!M){
     const items = shuffle(BINGO_ITEMS.map((_,i)=>i)).slice(0,24);
     items.splice(12, 0, -1); /* centre free square */
-    M = { items, marked: items.map(v=>v===-1) };
+    M = { items, marked: items.map(v=>v===-1) }; saveBingo();
   }
-  const count = M.marked.filter(Boolean).length;
+  const count = M.marked.filter((v,i)=>v && M.items[i]!==-1).length;
   const lines = bingoLines(M.marked);
-  const full = count === 25;
+  const full = count === 24;
   let html = gameHead("🎯", T2.title, T2.sub) +
     '<p class="status">'+esc(T2.spotted(count))+"</p>";
   if(full) html += '<p class="bingo-win">'+esc(T2.full)+"</p>";
   else if(lines.length) html += '<p class="bingo-win">'+esc(T2.line)+"</p>";
   html += '<div class="bingo">' + M.items.map((item,i)=>
-    '<button class="bingo-cell'+(M.marked[i]?" marked":"")+(item===-1?" free":"")+'" type="button" data-i="'+i+'" '+(item===-1?"disabled":"")+">" +
+    '<button class="bingo-cell'+(M.marked[i]?" marked":"")+(item===-1?" free":"")+'" type="button" data-i="'+i+'" aria-pressed="'+M.marked[i]+'" '+(item===-1?"disabled":"")+">" +
     (item===-1 ? "⭐<span>"+esc(T2.free)+"</span>" : esc(L(BINGO_ITEMS[item]))) + "</button>"
   ).join("") + "</div>" +
     '<button class="btn mint" id="newBtn" type="button">🔁 '+esc(gt().newCard)+"</button>" +
@@ -471,48 +463,42 @@ function renderBingo(){
   app.innerHTML = html; bindBack();
   app.querySelectorAll(".bingo-cell").forEach(b=>b.onclick=()=>{
     const i = Number(b.dataset.i);
-    M.marked[i] = !M.marked[i];
+    M.marked[i] = !M.marked[i]; saveBingo();
     render();
   });
-  $("#newBtn").onclick = ()=>{ M = null; render(); };
+  $("#newBtn").onclick = ()=>{ if(count>0 && !window.confirm("Start a new bingo card? Your current card will be replaced.")) return; bingoCache=null; try{localStorage.removeItem(BINGO_KEY)}catch{} M = null; render(); };
   bindShare(T2.shareText, T2.title, [T2.title, T2.spotted(count)]);
 }
 
-/* Daily Card Prompt */
+/* Daily Feis Giggle */
+const GIGGLES=[
+ ["Why did the hard shoe get a promotion?","It always took the right steps.","Find one thing that made you smile today."],
+ ["What is a wig’s favourite subject?","Curl-culus.","Give a dance friend a kind compliment."],
+ ["Why was the dance bag so good at surprises?","It had everything up its sleeve.","Think of something you did well today."],
+ ["Why did the sock glue win an award?","It really stuck with it.","Take three relaxed breaths."],
+ ["What does a reel say to a friend?","I’m really glad you’re here.","Cheer for someone else today."],
+ ["Why did the trophy take a nap?","It was tired of standing on its pedestal.","Think of a funny moment from your last feis."],
+ ["Why did the bobby pin bring a map?","It didn’t want to get lost in the curls.","Thank someone who helped you today."],
+ ["What did the soft shoe say to the hard shoe?","You make quite an entrance!","Drink some water and relax your shoulders."],
+ ["Why did the feis clock learn to dance?","It had plenty of time to practise.","Notice one lovely thing about the hall."],
+ ["What did the glitter say to the dress?","Together, we’re brilliant.","Remember your favourite part of dancing."],
+ ["Why did the click get a round of applause?","It made a great impression.","Name one thing you’re looking forward to."],
+ ["Why did the lucky sock refuse to retire?","It was still on a roll.","Give yourself credit for showing up today."],
+ ["What did the number card say backstage?","I’m pinned and ready!","Smile at someone who looks like they need a smile."],
+ ["Why did the jig shoe bring a snack?","It had a lot of steps to take.","Take a little break from the screen."]
+];
 function renderDaily(){
-  const T2 = DAILY_T[lang], app = $("#app");
-  if(!M){
-    const now = new Date();
-    const seed = seedFrom(now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate());
-    const rnd = seededRand(seed);
-    const promptIdx = Math.floor(rnd() * PROMPTS.en.length);
-    const pool = ANSWERS.en.map((_,i)=>i);
-    const hand = [];
-    while(hand.length < 5){
-      const a = pool[Math.floor(rnd() * pool.length)];
-      if(!hand.includes(a)) hand.push(a);
-    }
-    M = { promptIdx, hand, picked:null };
-  }
-  let html = gameHead("🃏", T2.title, T2.sub) +
-    '<div class="prompt-card"><span class="tag">'+esc(T2.tag)+"</span>" +
-    esc(PROMPTS[lang][M.promptIdx]) + "</div>";
-  if(M.picked === null){
-    html += '<p class="status">'+esc(T2.pick)+"</p>" +
-      '<div class="hand">' + M.hand.map(a=>
-        '<button class="answer" type="button" data-a="'+a+'">'+esc(ANSWERS[lang][a])+"</button>"
-      ).join("") + "</div>";
-    app.innerHTML = html; bindBack();
-    app.querySelectorAll(".answer").forEach(b=>b.onclick=()=>{ M.picked = Number(b.dataset.a); render(); });
-    return;
-  }
-  const filled = PROMPTS[lang][M.promptIdx].replace("_____", ANSWERS[lang][M.picked]);
-  html += '<section class="panel champion"><span class="crown">🃏</span>' +
-    '<p class="sub">'+esc(T2.result)+"</p>" +
-    '<div class="hand one"><div class="answer winner">'+esc(filled)+"</div></div>" +
-    shareRow(T2.shareText, T2.title, [filled]) + "</section>";
-  app.innerHTML = html; bindBack();
-  bindShare(T2.shareText, T2.title, [filled]);
+ const app=$("#app"), now=new Date();
+ const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+ const joke=GIGGLES[((day%GIGGLES.length)+GIGGLES.length)%GIGGLES.length];
+ if(!M)M={revealed:false};
+ app.innerHTML=gameHead("🃏","Daily Feis Giggle","A little laugh and a tiny challenge for today.")+
+ '<div class="prompt-card"><span class="tag">Today’s joke</span>'+esc(joke[0])+'</div>'+
+ (M.revealed?'<section class="panel"><h2>'+esc(joke[1])+'</h2><p class="sub">Your tiny challenge</p><p>'+esc(joke[2])+'</p>'+
+ shareRow("A feis joke for today!", "Daily Feis Giggle", [joke[0],joke[1]])+'</section>':
+ '<button class="btn mint" id="revealJoke" type="button">Reveal the punchline</button>');
+ if(M.revealed)bindShare("A feis joke for today!","Daily Feis Giggle",[joke[0],joke[1]]);
+ else $("#revealJoke").onclick=()=>{M.revealed=true;render();};
 }
 
 /* Which Feis Mum Are You */
@@ -545,4 +531,53 @@ function renderMum(){
     M.scores[q.o[Number(b.dataset.o)][1]] += 1;
     M.i += 1; render();
   });
+}
+
+/* Memory match: no timer, scores, or pressure. */
+const MATCH_ICONS=[["🏆","Trophy"],["👑","Tiara"],["🎵","Music"],["🧦","Dance socks"],["🎀","Bow"],["✨","Sparkle"]];
+function renderMemory(){
+ const app=$("#app");
+ if(!M)M={deck:shuffle([0,1,2,3,4,5,0,1,2,3,4,5]),open:[],matched:[]};
+ const done=M.matched.length===12;
+ app.innerHTML=gameHead("🧩","Feis Memory Match","Flip two cards. Find all six pairs at your own pace.")+
+ '<p class="status">'+M.matched.length/2+' of 6 pairs found</p>'+
+ '<div class="memory-grid">'+M.deck.map((v,i)=>{
+ const matched=M.matched.includes(i),open=matched||M.open.includes(i);
+ return '<button type="button" class="memory-cell'+(open?' revealed':'')+(matched?' matched':'')+'" data-m="'+i+'" aria-label="Card '+(i+1)+(open?": "+MATCH_ICONS[v][1]:"")+" "+(matched?"matched":"")+'" '+(matched||M.open.includes(i)||M.open.length===2?"disabled":"")+'>'+ (open?MATCH_ICONS[v][0]:"✦")+'</button>';
+ }).join("")+'</div>'+
+ (done?'<p class="bingo-win">🎉 All six pairs! Brilliant matching.</p>':'')+
+ '<button class="btn ghost" id="memoryAgain" type="button">🔁 New game</button>';
+ app.querySelectorAll(".memory-cell").forEach(b=>b.onclick=()=>{
+ const index=Number(b.dataset.m); if(M.open.length>=2||M.matched.includes(index)||M.open.includes(index))return;
+ M.open.push(index);
+ if(M.open.length===2&&M.deck[M.open[0]]===M.deck[M.open[1]]){M.matched.push(...M.open);M.open=[];render();return;}
+ render();
+ if(M.open.length===2)later(()=>{M.open=[];render();},850);
+ });
+ $("#memoryAgain").onclick=()=>{clearTimers();M=null;render();};
+}
+const PERSONALITIES=[
+ ["The Quiet Warrior","You find strength in a calm mind, steady effort and showing up for yourself."],
+ ["The Sparkle Strategist","You love a good plan, little details and finding clever ways to improve."],
+ ["The Backstage Sunshine","You lift the people around you. Your kindness is a wonderful part of your dancing."],
+ ["The Joyful Adventurer","You bring curiosity, humour and courage to new challenges."]
+];
+const PERSONALITY_QUESTIONS=[
+ ["Before dancing, what helps you most?",["A quiet moment","Knowing my routine","A kind word from a friend","A silly joke"]],
+ ["What makes a practice feel good?",["Finding my focus","Solving a tricky step","Encouraging a friend","Trying something new"]],
+ ["During a long results wait, you prefer…",["A little break","A game or puzzle","Chatting with family","Finding something funny"]],
+ ["Your favourite dance memory is usually…",["Feeling proud inside","Finally mastering a move","Laughing with dance friends","A surprise adventure"]],
+ ["What would your ideal feis superpower be?",["A calm mind","Super memory","Make everyone smile","Endless imagination"]]
+];
+function renderPersonality(){
+ const app=$("#app"); if(!M)M={i:0,scores:[0,0,0,0]};
+ let html=gameHead("🌟","Your Feis Personality","A just-for-fun quiz about what makes you shine.");
+ if(M.i===PERSONALITY_QUESTIONS.length){
+ const p=PERSONALITIES[M.scores.indexOf(Math.max(...M.scores))];
+ html+='<section class="panel champion"><span class="crown">🌟</span><h2>'+esc(p[0])+'</h2><p>'+esc(p[1])+'</p><p class="sub">Every dancer has a mix of strengths.</p><button class="btn mint" id="personAgain" type="button">Play again</button>'+shareRow("Discover your feis personality!", "Your Feis Personality",p)+'</section>';
+ app.innerHTML=html; $("#personAgain").onclick=()=>{M=null;render();};bindShare("Discover your feis personality!","Your Feis Personality",p);return;
+ }
+ const q=PERSONALITY_QUESTIONS[M.i];
+ app.innerHTML=html+'<p class="status">Question '+(M.i+1)+' of '+PERSONALITY_QUESTIONS.length+'</p><div class="prompt-card">'+esc(q[0])+'</div><div class="hand">'+q[1].map((v,i)=>'<button class="answer" type="button" data-p="'+i+'">'+esc(v)+'</button>').join("")+'</div>';
+ app.querySelectorAll(".answer").forEach(b=>b.onclick=()=>{M.scores[Number(b.dataset.p)]++;M.i++;render();});
 }

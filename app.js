@@ -5,7 +5,7 @@
    no tracking. Safe by design for dancers aged about 8-16. */
 
 const DANCERS = window.FEIS_DANCERS || [];
-const WIN_SCORE = 5, HAND_SIZE = 5;
+const WIN_SCORE = 5, HAND_SIZE = 5, QUICK_ROUNDS = 3;
 
 /* Player characters: predefined stage names, no typing. avatar = index
    into DANCERS (0 blonde girl, 1 boy, 2 brunette girl). */
@@ -59,9 +59,9 @@ const T = {
     title:"Recall Me Maybe", edition:"Robot Edition",
     tagline:"Waiting for results just got a lot more fun.",
     howTitle:"How to play",
-    how:["Pick your dancer","Play your funniest card","The judge picks a winner. First to 5 is champion!"],
+    how:["Pick your dancer","Play your funniest card","The judge picks a favourite. Choose a quick or classic game."],
     pickDancer:"Who are you today?",
-    pickSub:"Tap a dancer. No typing, no sign-up, just play.",
+    pickDancerSub:"Tap a dancer. No typing, no sign-up, just play.",
     meetRobots:"Your robot rivals",
     start:"Start the game",
     you:"You", robot:"robot",
@@ -85,7 +85,7 @@ const T = {
     share:"Share the game",
     shareText:"I just played Recall Me Maybe, the Irish dancing card game vs robot dancers. Waiting for results just got a lot more fun!",
     copied:"Copied! Send it to a dance friend.",
-    foot:"Safe by design: no accounts, no chat, no typing, nothing collected. Just cards and robots."
+    foot:"No accounts, chat or player profiles. Just cards and robots."
   }
 };
 
@@ -94,15 +94,15 @@ const PROMPTS = {
   "The real reason results take four hours is _____.",
   "My wig has seen things. Mostly _____.",
   "Nothing says feis morning like _____.",
-  "The judge smiled at me, which definitely means _____.",
-  "I knew it was going to be a long day when _____.",
+  "The judge smiled at me. My imaginary explanation: _____.",
+  "The first sign of a very long feis day was _____.",
   "My secret weapon on stage is _____.",
   "Forget the trophy. I came here for _____.",
   "The hardest part of Irish dancing is not the steps. It is _____.",
   "If my dance bag could talk, it would complain about _____.",
   "Stage fright? Never met her. I have _____.",
-  "The recall list is up and I am feeling _____.",
-  "My teacher's face when I forgot the step said _____.",
+  "My reaction to the recall list is best described as _____.",
+  "My teacher's face when I forgot the step reminded me of _____.",
   "A feis without _____ is just a very expensive nap.",
   "The car park at 6am smells of _____.",
   "I practise my smile in the mirror until it looks like _____.",
@@ -113,20 +113,20 @@ const PROMPTS = {
   "Nothing humbles you like _____.",
   "My pre-stage ritual involves _____.",
   "The wig shop lady knows me by _____.",
-  "If Irish dancing were an Olympic sport, the commentators would say _____.",
+  "If Irish dancing were an Olympic sport, the main event would be _____.",
   "I survived the feis thanks to _____.",
   "The dressing room at 7am is basically _____.",
   "My number card is held on by hope and _____.",
   "Grandma thinks Irish dancing is just _____.",
   "The face I make during a treble reel is _____.",
-  "Someone brought _____ to the feis and honestly, genius.",
+  "The most unexpected thing at this feis was _____.",
   "My competition strategy is 10% practice, 90% _____.",
-  "The adjudicator's pen stopped moving. That means _____.",
+  "The adjudicator's pen stopped moving. My imaginary explanation: _____.",
   "I would trade my medal for _____.",
   "Feis friendships are built on _____.",
   "The real championship is surviving _____.",
-  "My socks have more glue than _____.",
-  "When I finally nail that click, I will _____.",
+  "The real enemy of sock glue is _____.",
+  "My reward for finally nailing that click: _____.",
   "The hotel breakfast before a major is _____.",
   "Nobody warned me about _____.",
   "My dance teacher can spot _____ from three halls away.",
@@ -149,7 +149,7 @@ const ANSWERS = {
   "the car park changing room experience",
   "emergency bobby pins, always emergency bobby pins",
   "a number card pinned through three layers of hope",
-  "the front-row mum filming like it's the Olympics",
+  "the front-row cheer squad",
   "a treble reel at double speed",
   "glitter. So much glitter.",
   "the smell of hairspray and ambition",
@@ -237,11 +237,11 @@ const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 /* ---------- game state (memory only, nothing stored) ---------- */
 let G = null;
 let view = "home"; /* home | robot | bless | wyr | bingo | daily | mum */
-function newGame(character){
+function newGame(character, quick=false){
   const robots = ROBOTS.filter(r => r.name !== character.name).slice(0,3)
     .map(r => ({...r, score:0, isRobot:true}));
   return {
-    screen:"intro", round:0, promptIdx:-1, judgeIdx:0,
+    screen:"intro", round:0, promptIdx:-1, judgeIdx:0, quick, tied:false,
     players:[{...character, score:0, isRobot:false}, ...robots],
     hands:{}, submissions:[], winnerIdx:null, championIdx:null,
     usedPrompts:[], reaction:""
@@ -312,7 +312,7 @@ function finishRound(winnerIdx){
     const loser = pick(G.players.filter(p=>p.isRobot));
     G.reaction = loser.name + ": “" + pick(loser.lines.lose[lang]) + "”";
   }
-  if(winner.score >= WIN_SCORE){ G.championIdx = winnerIdx; G.screen = "finished"; }
+  if(G.quick ? G.round >= QUICK_ROUNDS : winner.score >= WIN_SCORE){ const high=Math.max(...G.players.map(p=>p.score)); const leaders=G.players.map((p,i)=>p.score===high?i:-1).filter(i=>i>=0); G.tied=leaders.length>1; G.championIdx=leaders[0]; G.screen="finished"; }
   else G.screen = "roundEnd";
   render();
 }
@@ -333,7 +333,7 @@ function promptCard(){
     esc(PROMPTS[lang][G.promptIdx]) + "</div>";
 }
 function roundMeta(){
-  return '<div class="round-meta"><span>'+esc(t().round)+" "+G.round+'</span><span>'+esc(t().firstTo)+"</span></div>";
+  return '<div class="round-meta"><span>'+esc(t().round)+" "+G.round+(G.quick?" / "+QUICK_ROUNDS:"")+'</span><span>'+esc(G.quick?"Quick game":t().firstTo)+"</span></div>";
 }
 function reactionHtml(){
   return G.reaction ? '<p class="reaction">💬 '+esc(G.reaction)+"</p>" : "";
@@ -343,7 +343,7 @@ function render(){
   document.documentElement.lang = lang;
   $("#footNote").textContent = view === "robot" ? t().foot : gt().foot;
   const hb = $("#headHome");
-  if(hb) hb.textContent = "🏠 " + gt().allGames;
+  if(hb){ hb.textContent = "🏠 " + gt().allGames; hb.hidden = view==="home"; }
   if(view === "home") return renderHome();
   if(view !== "robot") return renderMini();
   const app = $("#app");
@@ -357,7 +357,7 @@ function render(){
       '<section class="how"><h2>'+esc(t().howTitle)+"</h2><ol>" +
       t().how.map(h=>"<li>"+esc(h)+"</li>").join("") + "</ol></section>" +
       '<section class="panel"><h2>'+esc(t().pickDancer)+"</h2>" +
-      '<p class="sub">'+esc(t().pickSub)+"</p>" +
+      '<p class="sub">'+esc(t().pickDancerSub)+"</p>" +
       '<div class="char-grid">' + CHARACTERS.map((c,i)=>
         '<button class="char" type="button" data-c="'+i+'">' + avatarImg(c) +
         "<span>"+esc(c.name)+"</span></button>").join("") + "</div></section>";
@@ -374,10 +374,12 @@ function render(){
       '<div class="rivals">' + G.players.slice(1).map(r=>
         '<div class="rival">' + avatarImg(r) + "<div><strong>"+esc(r.name)+" 🤖</strong>" +
         "<p>"+esc(r.trait[lang])+"</p></div></div>").join("") + "</div>" +
-      '<p class="status">'+esc(G.players[0].name)+" ⭐ · "+esc(t().firstTo)+"</p>" +
-      '<button class="btn mint" id="startBtn" type="button">▶ '+esc(t().start)+"</button>" +
+      '<p class="status">'+esc(G.players[0].name)+" ⭐ · "+"Choose your game length</p>" +
+      '<button class="btn mint" id="quickBtn" type="button">▶ Quick game · 3 rounds</button>' +
+      '<button class="btn lav" id="startBtn" type="button">▶ Classic · First to 5</button>' +
       '<button class="btn ghost" id="backBtn" type="button">'+esc(t().changeDancer)+"</button></section>";
-    $("#startBtn").onclick = startRound;
+    $("#startBtn").onclick = ()=>{ G.quick=false; startRound(); };
+    $("#quickBtn").onclick = ()=>{ G.quick=true; startRound(); };
     $("#backBtn").onclick = ()=>{ G=null; render(); };
     return;
   }
@@ -432,9 +434,9 @@ function render(){
     if(G.screen==="finished"){
       const champ = G.players[G.championIdx];
       html += '<section class="panel champion"><span class="crown">👑</span>' +
-        avatarImg(champ) +
-        "<h2>"+esc(G.championIdx===0 ? t().championYou : t().championRobot(champ.name))+"</h2>" +
-        '<p class="sub">'+esc(G.championIdx===0 ? t().champSubYou : t().champSubRobot)+"</p>" +
+        (G.tied?"":avatarImg(champ)) +
+        "<h2>"+esc(G.tied ? "It’s a tie! 🎉" : G.championIdx===0 ? "You win the card game! 🏆" : champ.name+" wins the card game! 🏆")+"</h2>" +
+        '<p class="sub">'+esc(G.tied ? "A shared victory for the dance crew." : G.championIdx===0 ? t().champSubYou : "A good game! Try again whenever you like.")+"</p>" +
         '<button class="btn mint" id="againBtn" type="button">🔁 '+esc(t().playAgain)+"</button>" +
         '<button class="btn lav" id="shareBtn" type="button">📤 '+esc(t().share)+"</button>" +
         '<button class="btn ghost" id="backBtn" type="button">'+esc(t().changeDancer)+"</button></section>";
@@ -445,7 +447,7 @@ function render(){
     const nb=$("#nextBtn"); if(nb) nb.onclick=startRound;
     const ab=$("#againBtn"); if(ab) ab.onclick=()=>{
       const character = CHARACTERS.find(c=>c.name===G.players[0].name) || CHARACTERS[0];
-      G = newGame(character); startRound();
+      G = newGame(character,G.quick); startRound();
     };
     const bb=$("#backBtn"); if(bb) bb.onclick=()=>{ clearTimers(); G=null; render(); };
     const sh=$("#shareBtn"); if(sh) sh.onclick=shareGame;
@@ -461,5 +463,5 @@ function shareGame(){
   }).catch(()=>{});
 }
 const headHomeBtn = $("#headHome");
-if(headHomeBtn) headHomeBtn.onclick = ()=>{ clearTimers(); view = "home"; M = null; render(); window.scrollTo(0,0); };
+if(headHomeBtn) headHomeBtn.onclick = ()=>{ clearTimers(); G=null; view = "home"; M = null; render(); window.scrollTo(0,0); };
 render();
