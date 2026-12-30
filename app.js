@@ -5,7 +5,7 @@
    no tracking. Safe by design for dancers aged about 8-16. */
 
 const DANCERS = window.FEIS_DANCERS || [];
-const WIN_SCORE = 5, HAND_SIZE = 5, QUICK_ROUNDS = 3;
+const WIN_SCORE = 5, HAND_SIZE = 5, QUICK_ROUNDS = 4;
 
 /* Player characters: predefined stage names, no typing. avatar = index
    into DANCERS (0 blonde girl, 1 boy, 2 brunette girl). */
@@ -375,7 +375,7 @@ function render(){
         '<div class="rival">' + avatarImg(r) + "<div><strong>"+esc(r.name)+" 🤖</strong>" +
         "<p>"+esc(r.trait[lang])+"</p></div></div>").join("") + "</div>" +
       '<p class="status">'+esc(G.players[0].name)+" ⭐ · "+"Choose your game length</p>" +
-      '<button class="btn mint" id="quickBtn" type="button">▶ Quick game · 3 rounds</button>' +
+      '<button class="btn mint" id="quickBtn" type="button">▶ Quick game · 4 rounds</button>' +
       '<button class="btn lav" id="startBtn" type="button">▶ Classic · First to 5</button>' +
       '<button class="btn ghost" id="backBtn" type="button">'+esc(t().changeDancer)+"</button></section>";
     $("#startBtn").onclick = ()=>{ G.quick=false; startRound(); };
