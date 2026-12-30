@@ -1,7 +1,7 @@
 "use strict";
 /* Feis Fun Kit — the other five games + home menu.
    Entirely client-side: no accounts, game backend or tracking.
-   Bingo stores board progress locally; the optional competitor number stays in memory.
+   Bingo stores board progress locally only after the player selects Remember my card. No personal input.
    English only. */
 
 const L = v => Array.isArray(v) ? v[0] : v;
@@ -31,21 +31,21 @@ const gt = () => GT[lang];
 const MENU = [
   { id:"robot", emoji:"🤖", tone:"pink", time:"1–5+ min", title:"Recall Me Maybe",
     blurb:"Out-funny three robots. Quick or classic game." },
-  { id:"bless", emoji:"✨", tone:"butter", time:"30 sec", title:"Bless Your Number",
-    blurb:"A pocketful of courage. Number optional." },
+  { id:"bless", emoji:"✨", tone:"butter", time:"30 sec", title:"Bless Your Day",
+    blurb:"A pocketful of courage for your feis." },
   { id:"wyr", emoji:"🤔", tone:"lav", time:"1 min", title:"Would You Rather",
     blurb:"Ten tricky feis choices." },
   { id:"bingo", emoji:"🎯", tone:"mint", time:"All day", title:"Feis Bingo",
     blurb:"Spot feis hall classics." },
   { id:"daily", emoji:"🃏", tone:"sky", time:"1 min", title:"Daily Feis Giggle",
     blurb:"A daily joke and tiny challenge." },
-  { id:"memory", emoji:"🧩", tone:"mint", time:"2 min", title:"Feis Memory Match", blurb:"Find six matching pairs." },
+  { id:"memory", emoji:"🧩", tone:"mint", time:"2 min", title:"Feis Memory Match", blurb:"Choose six or ten matching pairs." },
   { id:"personality", emoji:"🌟", tone:"lav", time:"1 min", title:"Your Feis Personality", blurb:"Discover your dancer superpower." },
   { id:"mum", emoji:"💐", tone:"peach", time:"1 min", title:"Which Feis Mum Are You?",
     blurb:"Find your feis mum type." }
 ];
 
-/* ---------- Bless Your Number: number only, no name, no category ---------- */
+/* ---------- Bless Your Day: anonymous encouragement ---------- */
 const BLESSINGS = [
   "Number {n}, the Feis Fairy has sprinkled a little courage over your shoes. If your tummy feels fluttery, that just means you care, and caring is a lovely thing. Breathe in the music, lift your chin, and let your feet tell the story they have practised so many times. Whatever happens, you belong on that stage.",
   "Dear number {n}, your steps are already inside you, tucked safely in your feet. You do not have to be perfect, you only have to dance with your whole heart. Smile like the music is your friend, because it is. Someone who loves you is already so proud.",
@@ -94,12 +94,6 @@ const RITUALS = [
   "Look for something sparkly and borrow a little of its shine.",
   "Think of someone who believes in you and carry them with you."
 ];
-const BLESS_T = {
-  en:{ title:"Bless Your Number", sub:"A little encouragement from the Feis Fairy. No number needed.",
-    label:"Competitor number (optional, shown only here)", btn:"✨ Give me courage", again:"Another blessing",
-    err:"Use up to six digits, or leave this blank.",
-    fairy:"The Feis Fairy says…", ritualLabel:"Your tiny ritual", shareText:"A little courage from the Feis Fairy at Feis Fun Kit!" }
-};
 
 /* ---------- Would You Rather ---------- */
 /* Two playful choices and friendly reactions. */
@@ -145,16 +139,7 @@ const WYR = [
     lineA:"The classic feis reward. Salt heals all.",
     lineB:"Sweet victory, literally." }
 ];
-const WYR_TYPES = [
-  { max:2, name:"The Calm Strategist",
-    desc:"You plan, you breathe, you sparkle on schedule." },
-  { max:5, name:"The Steady Feis Survivor",
-    desc:"Balanced, brave, and always near the snack table." },
-  { max:8, name:"The Bold Sparkle Chaser",
-    desc:"First on stage, loudest clicks, zero fear of glitter." },
-  { max:10, name:"Pure Feis Chaos (Affectionate)",
-    desc:"You chose the wild option almost every time. Iconic." }
-];
+WYR.push(...[{"a":"A magic wig brush","b":"A magic sock glue pen","lineA":"Instant curls! Your wig thanks you.","lineB":"A glue pen that never gets stuck. Legendary."},{"a":"Dance to a reel on the moon","b":"Dance a jig under the sea","lineA":"Tiny gravity, giant leaps. Imagine!","lineB":"The fish would be very impressed."},{"a":"A pocket that refills with bobby pins","b":"A bag that packs itself","lineA":"Never lose a bobby pin again!","lineB":"The ultimate feis superpower."},{"a":"A trophy shaped like a shoe","b":"A medal shaped like a sparkle","lineA":"A trophy with sole.","lineB":"Very sparkly indeed."},{"a":"A dance bag that tells jokes","b":"Hard shoes that sing","lineA":"Your backstage comedy partner.","lineB":"Those shoes have a voice!"},{"a":"A feis in a castle","b":"A feis on a sunny beach","lineA":"Royal steps for everyone.","lineB":"Sand in your socks? Worth it!"},{"a":"A tiny dragon as your cheerleader","b":"A unicorn as your dance coach","lineA":"Fiery applause!","lineB":"Magical turnout advice."},{"a":"Unlimited hair elastics","b":"Unlimited spare number clips","lineA":"The backstage emergency hero.","lineB":"No loose number cards ever again!"},{"a":"A medal ceremony with bubbles","b":"A podium covered in flowers","lineA":"Pop, pop, hooray!","lineB":"A blooming lovely podium."},{"a":"A practice room that plays your favourite tune","b":"A dressing room with perfect lighting","lineA":"Music makes everything better.","lineB":"Every sparkle gets its moment."},{"a":"A dance friend who tells amazing jokes","b":"A dance friend who makes brilliant snacks","lineA":"Laughter is an excellent soundtrack.","lineB":"The snack table approves."},{"a":"A soft shoe that ties itself","b":"A hard shoe that polishes itself","lineA":"Laces sorted!","lineB":"Shiny shoes without the elbow grease."}]);
 const WYR_T = {
   en:{ title:"Would You Rather", sub:"Ten impossible feis choices. Tap one!",
     of:(i,n)=>"Choice "+i+" of "+n,
@@ -279,39 +264,35 @@ function bindShare(text, cardTitle, cardLines){
   };
   if(sv) sv.onclick = ()=>saveCard(cardTitle, cardLines);
 }
-function saveCard(title, lines){
-  const c = document.createElement("canvas"); c.width = 900; c.height = 1500;
-  const x = c.getContext("2d");
-  const grad = x.createLinearGradient(0,0,900,1500);
-  grad.addColorStop(0,"#ffe3ef"); grad.addColorStop(.55,"#ece8ff"); grad.addColorStop(1,"#dcf7f0");
-  x.fillStyle = grad; x.fillRect(0,0,900,1100);
-  x.fillStyle = "#ffffff";
-  x.beginPath(); x.roundRect(60,60,780,1380,48); x.fill();
-  x.fillStyle = "#ff5fa2"; x.textAlign = "center";
-  x.font = "800 44px system-ui, sans-serif";
-  x.fillText("✦ Feis Fun Kit", 450, 170);
-  x.fillStyle = "#3a2b4f"; x.font = "800 56px system-ui, sans-serif";
-  wrapText(x, title, 450, 280, 700, 68);
-  x.font = "600 40px system-ui, sans-serif"; x.fillStyle = "#5b4a78";
-  let y = 410;
-  lines.forEach(line=>{ y = wrapText(x, line, 450, y, 700, 54) + 36; });
-  x.fillStyle = "#8b7cf6"; x.font = "700 32px system-ui, sans-serif";
-  x.fillText("marseliaglx.github.io/feis-fun-kit", 450, 1400);
-  const a = document.createElement("a");
-  a.download = "feis-fun-kit-card.png";
-  a.href = c.toDataURL("image/png");
-  a.click();
+async function saveCard(title,lines){
+ const button=$("#shSave");
+ try{
+ if(document.fonts)await document.fonts.ready;
+ const c=document.createElement("canvas");c.width=900;c.height=1350;
+ const x=c.getContext("2d");if(!x)throw Error("Canvas unavailable");
+ const grad=x.createLinearGradient(0,0,900,1350);grad.addColorStop(0,"#fce5ee");grad.addColorStop(.55,"#eee7fa");grad.addColorStop(1,"#e5f4ed");
+ x.fillStyle=grad;x.fillRect(0,0,900,1350);
+ x.fillStyle="#fff";x.beginPath();x.roundRect(45,45,810,1260,42);x.fill();
+ x.textAlign="center";x.fillStyle="#a93e70";x.font="700 42px FeisNunito, sans-serif";x.fillText("✦ Feis Fun Kit",450,132);
+ x.fillStyle="#30233f";x.font="700 54px FeisNunito, sans-serif";
+ let y=wrapText(x,title,450,235,700,62)+35;
+ x.fillStyle="#665a73";
+ let font=42,lh=53;
+ const measure=()=>{x.font="400 "+font+"px FeisNunito, sans-serif";return lines.reduce((n,line)=>n+getWrapped(x,line,700).length*lh+23,0)};
+ while(y+measure()>1190&&font>25){font--;lh=Math.round(font*1.27);}
+ x.font="400 "+font+"px FeisNunito, sans-serif";
+ for(const line of lines)y=wrapText(x,line,450,y,700,lh)+23;
+ x.fillStyle="#65519a";x.font="700 30px FeisNunito, sans-serif";x.fillText("marseliaglx.github.io/feis-fun-kit",450,1258);
+ const link=document.createElement("a");link.download="feis-fun-kit-card.png";link.href=c.toDataURL("image/png");link.click();
+ if(button)button.textContent="✓ Card prepared";
+ }catch{if(button)button.textContent="Could not save — try a screenshot";}
 }
-function wrapText(x, text, cx, y, maxW, lh){
-  const words = String(text).split(" "); let line = "";
-  words.forEach(w=>{
-    const test = line ? line + " " + w : w;
-    if(x.measureText(test).width > maxW && line){ x.fillText(line, cx, y); y += lh; line = w; }
-    else line = test;
-  });
-  if(line){ x.fillText(line, cx, y); y += lh; }
-  return y;
+function getWrapped(x,text,maxW){
+ const result=[];let line="";
+ for(const w of String(text).split(" ")){const test=line?line+" "+w:w;if(x.measureText(test).width>maxW&&line){result.push(line);line=w;}else line=test;}
+ if(line)result.push(line);return result;
 }
+function wrapText(x,text,cx,y,maxW,lh){for(const line of getWrapped(x,text,maxW)){x.fillText(line,cx,y);y+=lh;}return y;}
 
 /* ---------- home menu ---------- */
 function renderHome(){
@@ -350,62 +331,36 @@ function renderMini(){
 
 /* Bless Your Number */
 function renderBless(){
-  const T2 = BLESS_T[lang], app = $("#app");
-  if(!M) M = { num:"", seed: Math.floor(Math.random()*4294967296), reroll:0, blessed:false, err:false };
-  let html = gameHead("✨", T2.title, T2.sub) +
-    '<section class="panel bless-panel">' +
-    '<img class="bless-dancer" src="'+DANCERS[2]+'" alt="">' +
-    '<label class="num-label" for="numInput">'+esc(T2.label)+"</label>" +
-    '<input id="numInput" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*" ' +
-    'maxlength="6" autocomplete="off" placeholder="247" value="'+esc(M.num)+'">' +
-    (M.err ? '<p class="err">'+esc(T2.err)+"</p>" : "") +
-    '<button class="btn" id="blessBtn" type="button">'+esc(M.blessed ? T2.again : T2.btn)+"</button>";
-  if(M.blessed){
-    const rnd = seededRand(M.seed + M.reroll * 7919);
-    const blessing = L(BLESSINGS[Math.floor(rnd() * BLESSINGS.length)]).replace(/Dear number \{n\}/g,"Dear dancer").replace(/Number \{n\}/g,"Brave dancer").replace(/number \{n\}/g,"this dancer");
-    const ritual = L(RITUALS[Math.floor(rnd() * RITUALS.length)]);
-    M.card = [blessing, ritual];
-    html += '<div class="bless-card"><p class="bless-fairy">🧚 '+esc(T2.fairy)+"</p>" +
-      (M.num ? '<span class="bless-num">'+esc(M.num)+"</span>" : "") +
-      '<p class="bless-text">'+esc(blessing)+"</p>" +
-      '<div class="ritual-box"><span>'+esc(T2.ritualLabel)+"</span><p>"+esc(ritual)+"</p></div></div>" +
-      shareRow(T2.shareText, T2.title, M.card);
-  }
-  html += "</section>";
-  app.innerHTML = html;
-  bindBack();
-  const input = $("#numInput");
-  input.addEventListener("keydown", e=>{if(e.key==="Enter") $("#blessBtn").click();});
-  input.oninput = ()=>{ input.value = input.value.replace(/\D/g,"").slice(0,6); };
-  $("#blessBtn").onclick = ()=>{
-    const v = input.value.trim();
-    if(!/^\d{0,6}$/.test(v)){ M.err = true; M.blessed = false; render(); return; }
-    if(M.blessed) M.reroll += 1;
-    M.num = v; M.err = false; M.blessed = true; render();
-  };
-  if(M.blessed) bindShare(T2.shareText, T2.title, M.card);
+ const app=$("#app");
+ if(!M)M={seed:Math.floor(Math.random()*4294967296),reroll:0,blessed:false};
+ let html=gameHead("✨","Bless Your Day","A little encouragement from the Feis Fairy.")+
+ '<section class="panel bless-panel"><img class="bless-dancer" src="'+DANCERS[2]+'" alt="">'+
+ '<button class="btn" id="blessBtn" type="button">'+(M.blessed?"Another blessing":"✨ Give me courage")+'</button>';
+ if(M.blessed){
+ const rnd=seededRand(M.seed+M.reroll*7919);
+ const blessing=L(BLESSINGS[Math.floor(rnd()*BLESSINGS.length)]).replace(/Dear number \{n\}/g,"Dear dancer").replace(/Number \{n\}/g,"Brave dancer").replace(/number \{n\}/g,"this dancer").replace(/\{n\}/g,"dancer");
+ const ritual=L(RITUALS[Math.floor(rnd()*RITUALS.length)]);
+ M.card=[blessing,ritual];
+ html+='<div class="bless-card"><p class="bless-fairy">🧚 The Feis Fairy says…</p><p class="bless-text">'+esc(blessing)+'</p><div class="ritual-box"><span>Your tiny ritual</span><p>'+esc(ritual)+'</p></div></div>'+shareRow("A little courage from the Feis Fairy!","Bless Your Day",M.card);
+ }
+ app.innerHTML=html+"</section>";
+ $("#blessBtn").onclick=()=>{if(M.blessed)M.reroll++;M.blessed=true;render();};
+ if(M.blessed)bindShare("A little courage from the Feis Fairy!","Bless Your Day",M.card);
 }
 
 /* Would You Rather */
 function renderWyr(){
   const T2 = WYR_T[lang], app = $("#app");
-  if(!M) M = { i:0, aCount:0, picked:null };
+  if(!M) M = { i:0, questions:shuffle(WYR).slice(0,10), picked:null };
   let html = gameHead("🤔", T2.title, T2.sub);
-  if(M.i >= WYR.length){
-    const type = WYR_TYPES.find(t=>M.aCount <= t.max) || WYR_TYPES[WYR_TYPES.length-1];
-    html += '<section class="panel champion"><span class="crown">🎀</span>' +
-      '<img src="'+DANCERS[0]+'" alt="">' +
-      '<p class="sub">'+esc(T2.result)+"</p><h2>"+esc(L(type.name))+"</h2>" +
-      '<p class="sub">'+esc(L(type.desc))+"</p>" +
-      '<button class="btn mint" id="againBtn" type="button">🔁 '+esc(gt().again)+"</button>" +
-      shareRow(T2.shareText, T2.title, [L(type.name), L(type.desc)]) + "</section>";
-    app.innerHTML = html; bindBack();
-    $("#againBtn").onclick = ()=>{ M = null; render(); };
-    bindShare(T2.shareText, T2.title, [L(type.name), L(type.desc)]);
+  if(M.i >= M.questions.length){
+    html += '<section class="panel champion"><span class="crown">🎀</span><h2>Ten choices, ten giggles!</h2><p>No right or wrong answers. Every dancer is different.</p><button class="btn mint" id="againBtn" type="button">🔁 Play another round</button></section>';
+    app.innerHTML=html;
+    $("#againBtn").onclick=()=>{ M=null; render(); };
     return;
   }
-  const q = WYR[M.i];
-  html += '<p class="status">'+esc(T2.of(M.i+1, WYR.length))+"</p>" +
+  const q = M.questions[M.i];
+  html += '<p class="status">'+esc(T2.of(M.i+1, M.questions.length))+"</p>" +
     '<div class="wyr">' +
     '<button class="wyr-card a'+(M.picked==="a"?" picked":"")+'" type="button" data-p="a" '+(M.picked?"disabled":"")+">"+esc(L(q.a))+"</button>" +
     '<span class="wyr-or">or</span>' +
@@ -417,7 +372,6 @@ function renderWyr(){
   app.innerHTML = html; bindBack();
   app.querySelectorAll(".wyr-card").forEach(b=>b.onclick=()=>{
     M.picked = b.dataset.p;
-    if(M.picked === "a") M.aCount += 1;
     render();
   });
   const nb = $("#nextBtn");
@@ -425,46 +379,61 @@ function renderWyr(){
 }
 
 /* Feis Bingo */
-function bingoLines(marked){
-  const lines = [];
-  for(let r=0;r<5;r++) lines.push([0,1,2,3,4].map(c=>r*5+c));
-  for(let c=0;c<5;c++) lines.push([0,1,2,3,4].map(r=>r*5+c));
-  lines.push([0,6,12,18,24]); lines.push([4,8,12,16,20]);
-  return lines.filter(line=>line.every(i=>marked[i]));
+function bingoLines(marked,size=5){
+ const lines=[];
+ for(let r=0;r<size;r++)lines.push(Array.from({length:size},(_,c)=>r*size+c));
+ for(let c=0;c<size;c++)lines.push(Array.from({length:size},(_,r)=>r*size+c));
+ lines.push(Array.from({length:size},(_,i)=>i*(size+1)),Array.from({length:size},(_,i)=>(i+1)*(size-1)));
+ return lines.filter(line=>line.every(i=>marked[i]));
 }
-const BINGO_KEY="feis-fun-kit.bingo.v1";
+const BINGO_KEY="feis-fun-kit.bingo.v2", BINGO_TTL=24*60*60*1000;
 let bingoCache=null;
-function saveBingo(){bingoCache=M;try{localStorage.setItem(BINGO_KEY,JSON.stringify(M))}catch{}}
-function loadBingo(){if(bingoCache)return bingoCache;try{const b=JSON.parse(localStorage.getItem(BINGO_KEY));if(b&&Array.isArray(b.items)&&b.items.length===25&&b.items[12]===-1&&new Set(b.items).size===25&&b.items.every((v,i)=>i===12||Number.isInteger(v)&&v>=0&&v<BINGO_ITEMS.length)&&Array.isArray(b.marked)&&b.marked.length===25&&b.marked.every(v=>typeof v==="boolean")&&b.marked[12])return(bingoCache=b);}catch{}return null;}
+function newBingo(size=4){
+ const items=shuffle(BINGO_ITEMS.map((_,i)=>i)).slice(0,size*size-(size===5?1:0));
+ if(size===5)items.splice(12,0,-1);
+ return {size,items,marked:items.map(v=>v===-1),remember:false,expiresAt:0};
+}
+function validBingo(b){
+ return b&&[4,5].includes(b.size)&&Array.isArray(b.items)&&b.items.length===b.size*b.size&&new Set(b.items).size===b.items.length&&b.items.every((v,i)=>b.size===5&&i===12?v===-1:Number.isInteger(v)&&v>=0&&v<BINGO_ITEMS.length)&&Array.isArray(b.marked)&&b.marked.length===b.items.length&&b.marked.every(v=>typeof v==="boolean")&&(b.size!==5||b.marked[12])&&b.remember===true&&Number.isFinite(b.expiresAt)&&b.expiresAt>Date.now()&&b.expiresAt<=Date.now()+BINGO_TTL;
+}
+function clearSavedBingo(){try{localStorage.removeItem(BINGO_KEY);localStorage.removeItem("feis-fun-kit.bingo.v1");}catch{}}
+function saveBingo(){
+ bingoCache=M;
+ if(M.remember&&M.expiresAt>Date.now()){try{localStorage.setItem(BINGO_KEY,JSON.stringify(M));return true;}catch{return false;}}
+ return true;
+}
+function loadBingo(){
+ if(bingoCache){
+ if(bingoCache.remember&&bingoCache.expiresAt<=Date.now()){bingoCache.remember=false;bingoCache.expiresAt=0;clearSavedBingo();}
+ return bingoCache;
+ }
+ try{localStorage.removeItem("feis-fun-kit.bingo.v1");const raw=localStorage.getItem(BINGO_KEY);if(raw){const b=JSON.parse(raw);if(validBingo(b))return(bingoCache=b);clearSavedBingo();}}catch{clearSavedBingo();}
+ return null;
+}
 function renderBingo(){
-  const T2 = BINGO_T[lang], app = $("#app");
-  if(!M) M=loadBingo();
-  if(!M){
-    const items = shuffle(BINGO_ITEMS.map((_,i)=>i)).slice(0,24);
-    items.splice(12, 0, -1); /* centre free square */
-    M = { items, marked: items.map(v=>v===-1) }; saveBingo();
-  }
-  const count = M.marked.filter((v,i)=>v && M.items[i]!==-1).length;
-  const lines = bingoLines(M.marked);
-  const full = count === 24;
-  let html = gameHead("🎯", T2.title, T2.sub) +
-    '<p class="status">'+esc(T2.spotted(count))+"</p>";
-  if(full) html += '<p class="bingo-win">'+esc(T2.full)+"</p>";
-  else if(lines.length) html += '<p class="bingo-win">'+esc(T2.line)+"</p>";
-  html += '<div class="bingo">' + M.items.map((item,i)=>
-    '<button class="bingo-cell'+(M.marked[i]?" marked":"")+(item===-1?" free":"")+'" type="button" data-i="'+i+'" aria-pressed="'+M.marked[i]+'" '+(item===-1?"disabled":"")+">" +
-    (item===-1 ? "⭐<span>"+esc(T2.free)+"</span>" : esc(L(BINGO_ITEMS[item]))) + "</button>"
-  ).join("") + "</div>" +
-    '<button class="btn mint" id="newBtn" type="button">🔁 '+esc(gt().newCard)+"</button>" +
-    shareRow(T2.shareText, T2.title, [T2.title, T2.spotted(count)]);
-  app.innerHTML = html; bindBack();
-  app.querySelectorAll(".bingo-cell").forEach(b=>b.onclick=()=>{
-    const i = Number(b.dataset.i);
-    M.marked[i] = !M.marked[i]; saveBingo();
-    render();
-  });
-  $("#newBtn").onclick = ()=>{ if(count>0 && !window.confirm("Start a new bingo card? Your current card will be replaced.")) return; bingoCache=null; try{localStorage.removeItem(BINGO_KEY)}catch{} M = null; render(); };
-  bindShare(T2.shareText, T2.title, [T2.title, T2.spotted(count)]);
+ const app=$("#app"),T2=BINGO_T[lang];
+ if(!M)M=loadBingo()||newBingo();
+ bingoCache=M;
+ if(M.remember&&M.expiresAt<=Date.now()){M.remember=false;M.expiresAt=0;clearSavedBingo();}
+ const count=M.marked.filter((v,i)=>v&&M.items[i]!==-1).length;
+ const total=M.items.filter(v=>v!==-1).length, full=count===total;
+ const lines=bingoLines(M.marked,M.size), score=count+" of "+total+" spotted";
+ let html=gameHead("🎯","Feis Bingo","Look around the hall. Tap what you spot!")+
+ '<div class="mode-switch"><button type="button" class="mode-btn" data-size="4" aria-pressed="'+(M.size===4)+'">4 × 4 · Easy</button><button type="button" class="mode-btn" data-size="5" aria-pressed="'+(M.size===5)+'">5 × 5 · Classic</button></div>'+
+ '<p class="status">'+esc(score)+'</p>';
+ if(full)html+='<p class="bingo-win">'+esc(T2.full)+'</p>';
+ else if(lines.length)html+='<p class="bingo-win">'+esc(T2.line)+'</p>';
+ html+='<div class="bingo bingo-'+M.size+'">'+M.items.map((item,i)=>
+ '<button class="bingo-cell'+(M.marked[i]?' marked':'')+(item===-1?' free':'')+'" type="button" data-i="'+i+'" aria-pressed="'+M.marked[i]+'" '+(item===-1?'disabled':'')+'>'+(item===-1?'⭐<span>FREE</span>':esc(BINGO_ITEMS[item]))+'</button>').join("")+'</div>'+
+ '<label class="save-setting"><input type="checkbox" id="rememberBingo" '+(M.remember?'checked':'')+'><span><strong>Remember my card for 24 hours</strong><small>Optional. On this device only.</small></span></label>'+
+ '<p id="bingoNotice" class="sub" role="status"></p><button class="btn ghost" id="newBtn" type="button">🔁 New card</button>'+
+ shareRow(T2.shareText,T2.title,[score]);
+ app.innerHTML=html;
+ app.querySelectorAll(".bingo-cell").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.i);if(M.items[i]===-1)return;M.marked[i]=!M.marked[i];const ok=saveBingo();render();if(!ok)$("#bingoNotice").textContent="This browser could not save the card.";});
+ app.querySelectorAll(".mode-btn").forEach(b=>b.onclick=()=>{const size=Number(b.dataset.size);if(size===M.size)return;if(count&&!window.confirm("Change card size? Your current card will be replaced."))return;clearSavedBingo();M=newBingo(size);bingoCache=M;render();});
+ $("#rememberBingo").onchange=e=>{if(e.target.checked){M.remember=true;M.expiresAt=Date.now()+BINGO_TTL;if(!saveBingo()){M.remember=false;M.expiresAt=0;e.target.checked=false;$("#bingoNotice").textContent="This browser could not save the card.";return;}$("#bingoNotice").textContent="Saved for 24 hours.";}else{M.remember=false;M.expiresAt=0;clearSavedBingo();$("#bingoNotice").textContent="Saved card removed from this device.";}}; 
+ $("#newBtn").onclick=()=>{if(count&&!window.confirm("Start a new bingo card? Your current card will be replaced."))return;clearSavedBingo();M=newBingo(M.size);bingoCache=M;render();};
+ bindShare(T2.shareText,T2.title,[score]);
 }
 
 /* Daily Feis Giggle */
@@ -484,6 +453,7 @@ const GIGGLES=[
  ["What did the number card say backstage?","I’m pinned and ready!","Smile at someone who looks like they need a smile."],
  ["Why did the jig shoe bring a snack?","It had a lot of steps to take.","Take a little break from the screen."]
 ];
+GIGGLES.push(...[["Why was the reel always so relaxed?","It knew how to go with the flow.","Take a little shoulder stretch."],["Why did the trophy join the band?","It already had a lot of brass.","Name a song you love."],["Why did the dancer carry a pencil?","To draw a perfect line.","Think of a good moment from today."],["What is a feis bag's favourite sport?","Packing.","Help tidy a shared space."],["Why did the shoe go to school?","It wanted to learn its steps.","Remember a step you once found difficult."],["Why did the wig go to the library?","It was looking for a good curl-up read.","Think of a book you enjoy."],["Why did the medal smile?","It was having a shining moment.","Give yourself a little smile."],["What did the trophy say to the shelf?","Thanks for holding me up.","Thank someone who supports you."],["Why did the sock go to a party?","It wanted to hang out with its sole mate.","Say hello to a dance friend."],["Why did the tiara go to school?","It wanted to be top of the class.","Name one thing you learned recently."],["Why did the shoe go camping?","It loved pitching in.","Offer a little help to a grown-up."],["Why was the practice skirt so happy?","It was on a roll.","Remember a fun practice session."],["Why did the hard shoe sit next to the drum?","They had a lot in common.","Listen for a rhythm nearby."],["Why did the bow get a medal?","It tied for first.","Think of a kind thing someone did."],["Why did the music stand look so proud?","It had excellent posture.","Stand comfortably tall for a moment."],["What did the feis clock say to the organiser?","Let's take this one minute at a time.","Relax your hands and take a breath."],["Why did the dance bag take a holiday?","It needed to unpack.","Rest your eyes for a moment."],["Why did the glitter get a job?","It was a bright spark.","Notice something colourful."],["What did the shoelace say to the shoe?","I'm always here to tie things together.","Think of a person you can rely on."],["Why did the wig love the wind?","It could let its hair down.","Find a quiet spot and enjoy a pause."],["Why did the medal go to the dance class?","It wanted to get into the swing of things.","Remember a favourite dance tune."],["What did the trophy say after a long feis?","I'm just here for the standing ovation.","Give a quiet round of applause to a friend."],["Why was the bobby pin a great detective?","It always found a clue in the curls.","Spot something pink in the hall."],["Why did the hard shoe refuse to whisper?","It was born to make a noise.","Notice a cheerful sound."],["Why did the soft shoe bring a cushion?","It liked a soft landing.","Sit comfortably and rest your feet."],["Why did the music note get invited everywhere?","It was always in tune with everyone.","Think of someone who makes you laugh."],["Why did the costume sparkle in the dark?","It was having a star moment.","Find something that glitters."],["Why did the dance teacher carry a ruler?","For the straightest lines.","Notice something beautifully arranged."],["Why did the wig become a comedian?","It had a twist in every story.","Tell a grown-up a silly joke."],["Why did the lucky sock become a magician?","It could disappear in the wash.","Check that you have all your dance gear."],["Why was the dance floor so popular?","Everyone stepped up to meet it.","Give a friendly smile to your group."],["Why did the jig shoe go to the bakery?","It wanted a little roll.","Take a moment to enjoy your snack if you have one."],["Why did the tiara take a break?","Even little crowns need a rest.","Let your face relax."],["Why did the chair love a feis?","It was always getting a standing ovation.","Rest when you need to."],["Why did the score sheet tell a joke?","It wanted to improve the marks for humour.","Think of a non-result highlight."],["Why did the ribbon win the race?","It was a natural at finish lines.","Be proud of finishing something today."],["Why did the music note wear a coat?","It was a little sharp outside.","Notice whether you feel comfortable."],["Why did the dance bag bring a map?","To find its way through the zips.","Help keep your things together."],["Why did the podium love surprises?","It had three levels of excitement.","Think of something you look forward to."],["Why did the hard shoe love the theatre?","It was a natural showstopper.","Recall a moment you enjoyed performing."],["Why did the shoe ask for a partner?","It was tired of being a solo sole.","Say something nice to someone nearby."],["Why did the feis Fairy carry a notebook?","To keep track of little moments of magic.","Name a little moment worth remembering."],["Why did the bow love music?","It was always tied to the beat.","Hum a favourite tune quietly."],["Why did the water bottle join the cheer squad?","It was full of good energy.","Have a sip of water if you need it."],["Why did the costume bag get a promotion?","It had everything covered.","Help a family member with a small task."],["Why did the dancer love the stars?","They sparkled without needing a trophy.","Remember that showing up is worth celebrating."]]);
 function renderDaily(){
  const app=$("#app"), now=new Date();
  const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
@@ -504,8 +474,8 @@ function renderMum(){
   if(!M) M = { i:0, scores:{ sheet:0, kit:0, front:0, coffee:0 } };
   let html = gameHead("💐", T2.title, T2.sub);
   if(M.i >= MUM_Q.length){
-    const best = Object.keys(M.scores).sort((a,b)=>M.scores[b]-M.scores[a])[0];
-    const type = MUM_TYPES[best];
+    const high=Math.max(...Object.values(M.scores)), leaders=Object.keys(M.scores).filter(k=>M.scores[k]===high);
+    const type=leaders.length===1?MUM_TYPES[leaders[0]]:{name:"The All-Rounder",desc:leaders.map(k=>MUM_TYPES[k].name).join(" + ")+". A brilliant blend of feis-day superpowers."};
     html += '<section class="panel champion"><span class="crown">💐</span>' +
       '<img src="'+DANCERS[2]+'" alt="">' +
       '<p class="sub">'+esc(T2.result)+"</p><h2>"+esc(L(type.name))+"</h2>" +
@@ -531,18 +501,20 @@ function renderMum(){
 }
 
 /* Memory match: no timer, scores, or pressure. */
-const MATCH_ICONS=[["🏆","Trophy"],["👑","Tiara"],["🎵","Music"],["🧦","Dance socks"],["🎀","Bow"],["✨","Sparkle"]];
+const MATCH_ICONS=[["🏆","Trophy"],["👑","Tiara"],["🎵","Music"],["🧦","Dance socks"],["🎀","Bow"],["✨","Sparkle"],["👞","Dance shoe"],["🎒","Dance bag"],["🌟","Star"],["🏅","Medal"]];
+function memoryState(pairs=6){return {pairs,deck:shuffle(Array.from({length:pairs*2},(_,i)=>i%pairs)),open:[],matched:[]};}
 function renderMemory(){
  const app=$("#app");
- if(!M)M={deck:shuffle([0,1,2,3,4,5,0,1,2,3,4,5]),open:[],matched:[]};
- const done=M.matched.length===12;
- app.innerHTML=gameHead("🧩","Feis Memory Match","Flip two cards. Find all six pairs at your own pace.")+
- '<p class="status">'+M.matched.length/2+' of 6 pairs found</p>'+
+ if(!M)M=memoryState();
+ const done=M.matched.length===M.pairs*2;
+ app.innerHTML=gameHead("🧩","Feis Memory Match","Flip two cards. Find matching pairs at your own pace.")+
+ '<div class="mode-switch"><button type="button" class="mode-btn" data-pairs="6" aria-pressed="'+(M.pairs===6)+'">6 pairs</button><button type="button" class="mode-btn" data-pairs="10" aria-pressed="'+(M.pairs===10)+'">10 pairs</button></div>'+
+ '<p class="status">'+M.matched.length/2+' of '+M.pairs+' pairs found</p>'+
  '<div class="memory-grid">'+M.deck.map((v,i)=>{
  const matched=M.matched.includes(i),open=matched||M.open.includes(i);
  return '<button type="button" class="memory-cell'+(open?' revealed':'')+(matched?' matched':'')+'" data-m="'+i+'" aria-label="Card '+(i+1)+(open?": "+MATCH_ICONS[v][1]:"")+" "+(matched?"matched":"")+'" '+(matched||M.open.includes(i)||M.open.length===2?"disabled":"")+'>'+ (open?MATCH_ICONS[v][0]:"✦")+'</button>';
  }).join("")+'</div>'+
- (done?'<p class="bingo-win">🎉 All six pairs! Brilliant matching.</p>':'')+
+ (done?'<p class="bingo-win">🎉 All pairs! Brilliant matching.</p>':'')+
  '<button class="btn ghost" id="memoryAgain" type="button">🔁 New game</button>';
  app.querySelectorAll(".memory-cell").forEach(b=>b.onclick=()=>{
  const index=Number(b.dataset.m); if(M.open.length>=2||M.matched.includes(index)||M.open.includes(index))return;
@@ -551,7 +523,8 @@ function renderMemory(){
  render();
  if(M.open.length===2)later(()=>{M.open=[];render();},850);
  });
- $("#memoryAgain").onclick=()=>{clearTimers();M=null;render();};
+ app.querySelectorAll(".mode-btn").forEach(b=>b.onclick=()=>{const pairs=Number(b.dataset.pairs);if(pairs===M.pairs)return;clearTimers();M=memoryState(pairs);render();});
+ $("#memoryAgain").onclick=()=>{const pairs=M.pairs;clearTimers();M=memoryState(pairs);render();};
 }
 const PERSONALITIES=[
  ["The Quiet Warrior","You find strength in a calm mind, steady effort and showing up for yourself."],
@@ -570,7 +543,8 @@ function renderPersonality(){
  const app=$("#app"); if(!M)M={i:0,scores:[0,0,0,0]};
  let html=gameHead("🌟","Your Feis Personality","A just-for-fun quiz about what makes you shine.");
  if(M.i===PERSONALITY_QUESTIONS.length){
- const p=PERSONALITIES[M.scores.indexOf(Math.max(...M.scores))];
+ const high=Math.max(...M.scores), leaders=PERSONALITIES.filter((_,i)=>M.scores[i]===high);
+ const p=leaders.length===1?leaders[0]:["A mix of superpowers",leaders.map(x=>x[0]).join(" + ")+". You bring a lovely combination of strengths."];
  html+='<section class="panel champion"><span class="crown">🌟</span><h2>'+esc(p[0])+'</h2><p>'+esc(p[1])+'</p><p class="sub">Every dancer has a mix of strengths.</p><button class="btn mint" id="personAgain" type="button">Play again</button>'+shareRow("Discover your feis personality!", "Your Feis Personality",p)+'</section>';
  app.innerHTML=html; $("#personAgain").onclick=()=>{M=null;render();};bindShare("Discover your feis personality!","Your Feis Personality",p);return;
  }
