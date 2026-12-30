@@ -238,11 +238,9 @@ async function saveCard(title,lines){
  if(document.fonts)await document.fonts.ready;
  const c=document.createElement("canvas");c.width=900;c.height=1350;
  const x=c.getContext("2d");if(!x)throw Error("Canvas unavailable");
- const grad=x.createLinearGradient(0,0,900,1350);grad.addColorStop(0,"#fce5ee");grad.addColorStop(.55,"#eee7fa");grad.addColorStop(1,"#e5f4ed");
- x.fillStyle=grad;x.fillRect(0,0,900,1350);
- x.fillStyle="#fff";x.beginPath();x.roundRect(45,45,810,1260,42);x.fill();
+ x.fillStyle="#f8e8d9";x.fillRect(0,0,900,1350);x.fillStyle="#efb9c066";for(let i=0;i<900;i+=84)x.fillRect(i,0,42,1350);for(let i=0;i<1350;i+=84)x.fillRect(0,i,900,42);x.fillStyle="#fffdf3";x.beginPath();x.roundRect(45,45,810,1260,42);x.fill();x.strokeStyle="#b4827d";x.lineWidth=4;x.setLineDash([12,10]);x.beginPath();x.roundRect(66,66,768,1218,30);x.stroke();x.setLineDash([]);
  x.textAlign="center";x.fillStyle="#a93e70";x.font="700 42px FeisNunito, sans-serif";x.fillText("✦ Feis Fun Kit",450,132);
- x.fillStyle="#30233f";x.font="700 54px FeisNunito, sans-serif";
+ x.fillStyle="#30233f";x.font="400 54px FeisLilita, FeisNunito, sans-serif";
  let y=wrapText(x,title,450,235,700,62)+35;
  x.fillStyle="#665a73";
  let font=42,lh=53;
@@ -267,17 +265,17 @@ function renderHome(){
   const app = $("#app");
   app.innerHTML =
     '<section class="splash"><div class="splash-copy">' +
-    '<h1>Feis <span>Fun</span> Kit<span class="title-spark" aria-hidden="true">✦</span></h1>' +
-    '<p class="splash-tag">Waiting for results just got a lot more fun.</p>' +
-    '<p class="splash-line">You’ve done the brave part. Now take a breath and enjoy a little game.</p></div>' +
-    '<div class="trio splash-trio">' +
-    DANCERS.map((d,i)=>'<img src="'+d+'" alt="Illustrated Irish dancer '+(i+1)+'">').join("") + '</div></section>' +
+    '<h1>Feis <span>Fun</span> Kit</h1>' +
+    '<p class="splash-tag">A little fun between dances.</p>' +
+    '<p class="splash-line">Take a breather, play a game, enjoy your feis.</p></div>' +
+    '<div class="splash-art"><div class="trio splash-trio">' +
+    DANCERS.map((d,i)=>'<img src="'+d+'" alt="Illustrated Irish dancer '+(i+1)+'">').join("") + '</div></div></section>' +
     '<div class="menu-heading"><h2>Pick a game</h2><span>No sign-up needed.</span></div>' +
     '<div class="menu">' + MENU.map(g=>
       '<button class="menu-card tone-'+g.tone+'" type="button" data-g="'+g.id+'">' +
       '<span class="menu-top"><span class="menu-emoji" aria-hidden="true">'+g.emoji+'</span><span class="menu-time">'+esc(g.time)+'</span></span>' +
-      '<strong>'+esc(g.title)+'</strong><span class="menu-blurb">'+esc(g.blurb)+'</span>' +
-      '<span class="menu-go" aria-hidden="true">Play <span>→</span></span></button>'
+      '<span class="menu-paper"><strong>'+esc(g.title)+'</strong><span class="menu-blurb">'+esc(g.blurb)+'</span>' +
+      '<span class="menu-go" aria-hidden="true">Play <span>↗</span></span></span></button>'
     ).join("") + '</div>';
   app.querySelectorAll(".menu-card").forEach(b=>b.onclick=()=>{
     view = b.dataset.g; M = null; G = null; clearTimers(); render();
@@ -301,7 +299,7 @@ function renderBless(){
  const app=$("#app");
  if(!M)M={number:"",spell:-1};
  const enchanted=M.spell>=0;
- let html=gameHead("🧚","Enchant Your Number","Let the Feis Fairy sprinkle a little magic on your competition number.")+
+ let html=gameHead("🧚","Enchant Your Number","Sprinkle a little good-luck magic on your competition number.")+
  '<section class="panel bless-panel"><div class="fairy-charm" aria-hidden="true"><span>✦</span> 🧚 <span>✧</span></div>'+
  '<label class="number-label" for="numInput">Your competition number</label>'+
  '<input class="num-input" id="numInput" type="text" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" autocomplete="off" placeholder="e.g. 123" value="'+esc(M.number)+'" aria-describedby="numberHint">'+
@@ -310,7 +308,7 @@ function renderBless(){
  '<p class="sub" id="numberError" role="status"></p>';
  if(enchanted){
  const spell=BLESSINGS[M.spell];
- html+='<div class="bless-card" role="status"><p class="bless-fairy">✦ A lucky spell for ✦</p><div class="bless-num">No. '+esc(M.number)+'</div><p class="bless-text">'+esc(spell)+'</p><p class="fairy-signoff">With sparkle and good luck, the Feis Fairy 🧚</p></div>'+
+ html+='<div class="bless-card" role="status"><p class="bless-fairy">✦ A lucky spell for ✦</p><div class="bless-num">No. '+esc(M.number)+'</div><p class="bless-text">'+esc(spell)+'</p><p class="fairy-signoff">A little magic, just for you. 🍀</p></div>'+
  '<p class="sub">A shared or saved card contains the message, not your number.</p>'+shareRow(spell,"A little fairy magic",[spell]);
  }
  app.innerHTML=html+"</section>";
