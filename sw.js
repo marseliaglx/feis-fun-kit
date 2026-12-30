@@ -1,7 +1,7 @@
 /* Offline files are installed only after the visitor selects Enable offline play. */
-const CACHE="feis-fun-kit-offline-v8";
+const CACHE="feis-fun-kit-offline-v9";
 const ROOT=new URL("./",self.location.href);
-const FILES=["./","index.html","styles.css?v=8","scrapbook.css?v=8","dancers.js","games.js?v=8","app.js?v=8","offline.js?v=8","privacy.html","manifest.webmanifest","icon.svg"];
+const FILES=["./","index.html","styles.css?v=9","scrapbook.css?v=9","dancers.js","games.js?v=9","app.js?v=9","offline.js?v=9","privacy.html","manifest.webmanifest","icon.svg"];
 const urls=FILES.map(f=>new URL(f,ROOT).href);
 self.addEventListener("install",e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(urls);await self.skipWaiting();})()));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith("feis-fun-kit-offline-")&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
