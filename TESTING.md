@@ -3,13 +3,13 @@
 Test the deployed GitHub Pages site, not a local file: https://marseliaglx.github.io/feis-fun-kit/
 
 ## Phone checks (iPhone Safari first; Android Chrome if available)
-- [ ] Open from a shared link; all seven games load; no sideways scrolling, tiny buttons or clipped text.
+- [ ] Open from a shared link; all seven activities load; no sideways scrolling, tiny buttons or clipped text. Check that the name, description and visible action explain each activity without opening it.
 - [ ] Try portrait, landscape, larger text and VoiceOver/TalkBack. Buttons have clear names, and feedback doesn't rely on colour alone.
 - [ ] Play one complete round/activity in every game; go home and return; restart each game.
 - [ ] Robot quick game completes after four rounds; each player judges once; ties and final scores make sense.
 - [ ] Would You Rather shows 10 varied prompts and a neutral summary; personality quiz shows a sensible result when scores tie.
 - [ ] Try both 6-pair and 10-pair Memory; correct/mismatched pairs and restart work.
-- [ ] Open Enchant Your Number: enter a sample number (e.g. 123); cast two spells and check they differ. Try letters or an empty field. Save or share a card and confirm it never contains the number. Leave the game and reopen: the input should be empty.
+- [ ] Open Enchant Your Competition Number: enter a sample number (e.g. 123); cast two spells and check they differ. Try letters or an empty field. Save or share a card and confirm it never contains the number. Leave the game and reopen: the input should be empty.
 - [ ] Try 4×4 and 5×5 Bingo; mark a row/column/diagonal. Leave and return in the same page. Refresh without remembering: prior card should not return.
 - [ ] Opt into remembering Bingo; refresh and check persistence. Turn off or choose a new card: old saved data is cleared. Confirm expiry after 24 hours (or using browser developer tools).
 - [ ] Save a result image to Photos and inspect that all text fits; sharing is optional and contains no identifying fields.

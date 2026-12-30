@@ -22,25 +22,76 @@ const GT = {
     pick:"Pick a game. No sign-up needed.",
     cheer:["Brave feet, happy heart. You belong here.","Kind dancers shine the brightest.","One breath, one smile, one little game."],
     allGames:"All games", back:"← All games",
-    share:"Share", copy:"Copy", save:"Save card", copied:"Copied!",
+    share:"Share link", copy:"Copy link", save:"Save result card", copied:"Copied!",
     again:"Play again", newCard:"New card", next:"Next",
     foot:"Made with love for dancers and their cheer squads. No accounts, chat or advertising." }
 };
 const gt = () => GT[lang];
 
 const MENU = [
-  { id:"bless", emoji:"✨", tone:"butter", time:"30 sec", title:"Enchant Your Number",
-    blurb:"A little fairy magic and good luck for your feis." },
-  { id:"bingo", emoji:"🎯", tone:"mint", time:"All day", title:"Feis Bingo",
-    blurb:"Spot feis hall classics." },
-  { id:"memory", emoji:"🧩", tone:"mint", time:"2 min", title:"Feis Memory Match", blurb:"Choose six or ten matching pairs." },
-  { id:"wyr", emoji:"🤔", tone:"lav", time:"1 min", title:"Would You Rather",
-    blurb:"Ten tricky feis choices." },
-  { id:"robot", emoji:"🤖", tone:"pink", time:"1–5+ min", title:"Recall Me Maybe",
-    blurb:"Out-funny three robots. Quick or classic game." },
-  { id:"personality", emoji:"🌟", tone:"lav", time:"1 min", title:"Your Feis Personality", blurb:"Discover your dancer superpower." },
-  { id:"mum", emoji:"💐", tone:"peach", time:"1 min", title:"Which Feis Mum Are You?",
-    blurb:"Find your feis mum type." }
+  {
+    "id": "bless",
+    "tone": "butter",
+    "time": "30 sec",
+    "title": "Enchant Your Competition Number",
+    "blurb": "Enter the number you wear at a feis and receive a little good-luck spell, just for you.",
+    "cta": "Get my lucky spell",
+    "art": "ticket"
+  },
+  {
+    "id": "bingo",
+    "tone": "mint",
+    "time": "During the feis",
+    "title": "Feis Bingo",
+    "blurb": "Spot familiar sights around the feis hall. Tap what you find and complete a line.",
+    "cta": "Start my bingo card",
+    "art": "bingo"
+  },
+  {
+    "id": "memory",
+    "tone": "sky",
+    "time": "2–3 min",
+    "title": "Irish Dance Memory Match",
+    "blurb": "Turn over cards and find matching dance-themed pictures. No timer, just fun.",
+    "cta": "Find the matching pairs",
+    "art": "memory"
+  },
+  {
+    "id": "wyr",
+    "tone": "lav",
+    "time": "1–2 min",
+    "title": "Would You Rather? Feis Edition",
+    "blurb": "Choose between two silly Irish dancing situations. There are no wrong answers.",
+    "cta": "Make my first choice",
+    "art": "choice"
+  },
+  {
+    "id": "robot",
+    "tone": "pink",
+    "time": "3–5+ min",
+    "title": "Recall Me Maybe: Card Game",
+    "blurb": "Pick the funniest answer to a feis prompt and compete against three computer dancers.",
+    "cta": "Play the card game",
+    "art": "cards"
+  },
+  {
+    "id": "personality",
+    "tone": "lav",
+    "time": "1 min",
+    "title": "What Kind of Dancer Are You?",
+    "blurb": "Answer five light-hearted questions to discover one of your feis-day strengths.",
+    "cta": "Take the dancer quiz",
+    "art": "quiz"
+  },
+  {
+    "id": "mum",
+    "tone": "peach",
+    "time": "1 min",
+    "title": "Which Feis Mum Are You?",
+    "blurb": "Six light-hearted questions about your feis-day habits. Find your dance-parent type!",
+    "cta": "Take the feis mum quiz",
+    "art": "parent"
+  }
 ];
 
 /* ---------- Enchant Your Number: a lucky spell ---------- */
@@ -109,7 +160,7 @@ const WYR = [
 ];
 WYR.push(...[{"a":"A magic wig brush","b":"A magic sock glue pen","lineA":"Instant curls! Your wig thanks you.","lineB":"A glue pen that never gets stuck. Legendary."},{"a":"Dance to a reel on the moon","b":"Dance a jig under the sea","lineA":"Tiny gravity, giant leaps. Imagine!","lineB":"The fish would be very impressed."},{"a":"A pocket that refills with bobby pins","b":"A bag that packs itself","lineA":"Never lose a bobby pin again!","lineB":"The ultimate feis superpower."},{"a":"A trophy shaped like a shoe","b":"A medal shaped like a sparkle","lineA":"A trophy with sole.","lineB":"Very sparkly indeed."},{"a":"A dance bag that tells jokes","b":"Hard shoes that sing","lineA":"Your backstage comedy partner.","lineB":"Those shoes have a voice!"},{"a":"A feis in a castle","b":"A feis on a sunny beach","lineA":"Royal steps for everyone.","lineB":"Sand in your socks? Worth it!"},{"a":"A tiny dragon as your cheerleader","b":"A unicorn as your dance coach","lineA":"Fiery applause!","lineB":"Magical turnout advice."},{"a":"Unlimited hair elastics","b":"Unlimited spare number clips","lineA":"The backstage emergency hero.","lineB":"No loose number cards ever again!"},{"a":"A medal ceremony with bubbles","b":"A podium covered in flowers","lineA":"Pop, pop, hooray!","lineB":"A blooming lovely podium."},{"a":"A practice room that plays your favourite tune","b":"A dressing room with perfect lighting","lineA":"Music makes everything better.","lineB":"Every sparkle gets its moment."},{"a":"A dance friend who tells amazing jokes","b":"A dance friend who makes brilliant snacks","lineA":"Laughter is an excellent soundtrack.","lineB":"The snack table approves."},{"a":"A soft shoe that ties itself","b":"A hard shoe that polishes itself","lineA":"Laces sorted!","lineB":"Shiny shoes without the elbow grease."}]);
 const WYR_T = {
-  en:{ title:"Would You Rather", sub:"Ten impossible feis choices. Tap one!",
+  en:{ title:"Would You Rather? Feis Edition", sub:"Choose the option you prefer in each of ten Irish dancing scenarios. There are no right or wrong answers.",
     of:(i,n)=>"Choice "+i+" of "+n,
     result:"Your feis type is…",
     shareText:"I played Would You Rather, feis edition, at the Feis Fun Kit!" }
@@ -117,36 +168,36 @@ const WYR_T = {
 
 /* ---------- Feis Bingo ---------- */
 const BINGO_ITEMS = [
-  "A wig sparkling under the lights",
-  "Someone asleep upright",
-  "Emergency bobby pins",
-  "A dad holding three coffees",
-  "Glitter on the floor",
-  "A lost shoe hunt",
-  "Sock glue emergency",
-  "A trophy taller than a child",
-  "A family cheering from their seats",
-  "Warm-up in a corridor",
-  "A number pinned with hope",
+  "Sparkly wig",
+  "Someone dozing",
+  "Bobby pins",
+  "Dad with coffees",
+  "Glitter on floor",
+  "Lost shoe search",
+  "Sock glue",
+  "Giant trophy",
+  "Cheering family",
+  "Corridor warm-up",
+  "Pinned number",
   "Chips before results",
-  "A teacher counting silently",
-  "Hairspray cloud",
-  "A medal celebration",
-  "The recall gasp",
-  "A dress that sparkles from space",
-  "Breakfast in the car story",
-  "A grandma clapping proudly",
-  "Dance bag survival kit",
-  "A click everyone heard",
-  "A crowd waiting for results",
-  "A nap in full costume",
+  "Teacher counting",
+  "Hairspray",
+  "Medal celebration",
+  "Recall gasp",
+  "Sparkly dress",
+  "Car breakfast story",
+  "Grandma clapping",
+  "Dance bag kit",
+  "Loud heel click",
+  "Results crowd",
+  "Costume nap",
   "Lucky socks",
-  "A wig stand travelling in style",
-  "The 5am alarm club",
-  "A smile held for ages",
-  "Tan on a white dress panic",
-  "A friend fixing a number",
-  "Victory jig in the car park"
+  "Wig stand",
+  "Early riser",
+  "Stage smile",
+  "Tan mishap",
+  "Number being fixed",
+  "Victory jig"
 ];
 const BINGO_T = {
   en:{ title:"Feis Bingo", sub:"Tap each thing when you spot it in the hall. A full line wins!",
@@ -199,7 +250,7 @@ const MUM_Q = [
        ["Coffee. A big one. Sitting down.", "coffee"]] }
 ];
 const MUM_T = {
-  en:{ title:"Which Feis Mum Are You?", sub:"Six questions. Answer honestly, the Fairy knows.",
+  en:{ title:"Which Feis Mum Are You?", sub:"Pick the answer that sounds most like you. Six questions will reveal your light-hearted feis mum type.",
     of:(i,n)=>"Question "+i+" of "+n, result:"You are…",
     shareText:"I found out which feis mum I am at the Feis Fun Kit!" }
 };
@@ -210,14 +261,14 @@ function backHtml(){ return ""; }
 function bindBack(){
   const b = $("#homeBtn"); if(b) b.onclick = ()=>{ clearTimers(); view = "home"; M = null; render(); };
 }
-function gameHead(emoji, title, sub){
-  return backHtml() + '<section class="hero mini"><span class="game-emblem" aria-hidden="true">'+emoji+'</span><h1>'+esc(title)+"</h1><p>"+esc(sub)+"</p></section>";
+function gameHead(emoji,title,sub){
+ return backHtml()+'<section class="hero mini"><h1 tabindex="-1">'+esc(title)+'</h1><p>'+esc(sub)+'</p></section>';
 }
 function shareRow(text, cardTitle, cardLines){
   return '<div class="share-row">' +
-    '<button class="btn lav small" id="shShare" type="button">📤 '+esc(gt().share)+"</button>" +
-    '<button class="btn ghost small" id="shCopy" type="button">📋 '+esc(gt().copy)+"</button>" +
-    '<button class="btn ghost small" id="shSave" type="button">💾 '+esc(gt().save)+"</button></div>";
+    '<button class="btn lav small" id="shShare" type="button">'+esc(gt().share)+"</button>" +
+    '<button class="btn ghost small" id="shCopy" type="button">'+esc(gt().copy)+"</button>" +
+    '<button class="btn ghost small" id="shSave" type="button">'+esc(gt().save)+"</button></div>";
 }
 function bindShare(text, cardTitle, cardLines){
   const url = location.origin + location.pathname;
@@ -261,26 +312,34 @@ function getWrapped(x,text,maxW){
 function wrapText(x,text,cx,y,maxW,lh){for(const line of getWrapped(x,text,maxW)){x.fillText(line,cx,y);y+=lh;}return y;}
 
 /* ---------- home menu ---------- */
+function menuArt(kind){
+ const parts={ticket:'<span class="art-ticket"><small>FEIS</small><b>123</b><i>✦</i></span>',
+ bingo:'<span class="art-bingo">'+Array.from({length:9},(_,i)=>'<i'+([0,4,8].includes(i)?' class="checked"':'')+'>'+([0,4,8].includes(i)?'✓':'')+'</i>').join('')+'</span>',
+ memory:'<span class="art-pair"><i>✦</i><i>✦</i></span>',
+ choice:'<span class="art-choice"><i>A</i><i>B</i></span>',
+ cards:'<span class="art-cards"><i></i><i></i><i></i></span>',
+ quiz:'<span class="art-quiz"><i>✓</i><i></i><i>✓</i></span>',
+ parent:'<span class="art-parent"><i></i><b></b></span>'};
+ return '<span class="activity-art" aria-hidden="true">'+parts[kind]+'</span>';
+}
+function menuCard(g){
+ return '<button class="menu-card tone-'+g.tone+'" type="button" data-g="'+g.id+'">' +
+ '<span class="activity-body"><span class="activity-time">'+esc(g.time)+'</span><strong>'+esc(g.title)+'</strong><span class="menu-blurb">'+esc(g.blurb)+'</span></span>'+menuArt(g.art)+
+ '<span class="activity-cta">'+esc(g.cta)+' <span aria-hidden="true">→</span></span></button>';
+}
 function renderHome(){
-  const app = $("#app");
-  app.innerHTML =
-    '<section class="splash"><div class="splash-copy">' +
-    '<h1>Feis <span>Fun</span> Kit</h1>' +
-    '<p class="splash-tag">A little fun between dances.</p>' +
-    '<p class="splash-line">Take a breather, play a game, enjoy your feis.</p></div>' +
-    '<div class="splash-art"><div class="trio splash-trio">' +
-    DANCERS.map((d,i)=>'<img src="'+d+'" alt="Illustrated Irish dancer '+(i+1)+'">').join("") + '</div></div></section>' +
-    '<div class="menu-heading"><h2>Pick a game</h2><span>No sign-up needed.</span></div>' +
-    '<div class="menu">' + MENU.map(g=>
-      '<button class="menu-card tone-'+g.tone+'" type="button" data-g="'+g.id+'">' +
-      '<span class="menu-top"><span class="menu-emoji" aria-hidden="true">'+g.emoji+'</span><span class="menu-time">'+esc(g.time)+'</span></span>' +
-      '<span class="menu-paper"><strong>'+esc(g.title)+'</strong><span class="menu-blurb">'+esc(g.blurb)+'</span>' +
-      '<span class="menu-go" aria-hidden="true">Play <span>↗</span></span></span></button>'
-    ).join("") + '</div>';
-  app.querySelectorAll(".menu-card").forEach(b=>b.onclick=()=>{
-    view = b.dataset.g; M = null; G = null; clearTimers(); render();
-    window.scrollTo(0,0);
-  });
+ const app=$("#app");
+ app.innerHTML='<section class="splash"><div class="splash-copy">'+
+ '<h1 tabindex="-1">Feis <span>Fun</span> Kit</h1>'+
+ '<p class="splash-tag">Your feis-day games and good-luck moments.</p>'+
+ '<p class="splash-line">Fun activities for Irish dancers while waiting for results, between rounds or before taking the stage.</p></div>'+
+ '<div class="splash-art"><div class="trio splash-trio">'+DANCERS.map((d,i)=>'<img src="'+d+'" alt="Illustrated Irish dancer '+(i+1)+'">').join("")+'</div></div></section>'+
+ '<div class="menu-heading"><h2>Choose an activity</h2></div>'+
+ '<div class="menu">'+MENU.filter(g=>g.id!=="mum").map(menuCard).join("")+'</div>'+
+ '<section class="parent-section"><div class="menu-heading"><h2>For the feis mums</h2></div><div class="menu parent-menu">'+menuCard(MENU.find(g=>g.id==="mum"))+'</div></section>';
+ app.querySelectorAll(".menu-card").forEach(b=>b.onclick=()=>{
+ view=b.dataset.g;M=null;G=null;clearTimers();render();const h=$("#app h1");if(h)h.focus({preventScroll:true});window.scrollTo(0,0);
+ });
 }
 
 /* ---------- mini games dispatch ---------- */
@@ -299,16 +358,16 @@ function renderBless(){
  const app=$("#app");
  if(!M)M={number:"",spell:-1};
  const enchanted=M.spell>=0;
- let html=gameHead("🧚","Enchant Your Number","Sprinkle a little good-luck magic on your competition number.")+
- '<section class="panel bless-panel"><div class="fairy-charm" aria-hidden="true"><span>✦</span> 🧚 <span>✧</span></div>'+
+ let html=gameHead("","Enchant Your Competition Number","Enter the number you pin to your costume at a feis. Get a personalised good-luck message before you dance or while you wait.")+
+ '<section class="panel bless-panel"><div class="number-ticket" aria-hidden="true"><span>FEIS</span><strong>123</strong><small>COMPETITION NUMBER</small></div>'+
  '<label class="number-label" for="numInput">Your competition number</label>'+
  '<input class="num-input" id="numInput" type="text" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" autocomplete="off" placeholder="e.g. 123" value="'+esc(M.number)+'" aria-describedby="numberHint">'+
- '<p class="sub" id="numberHint">Just your number — it stays on this screen and is never saved by the game.</p>'+
- '<button class="btn" id="blessBtn" type="button">✨ '+(enchanted?"Cast another lucky spell":"Enchant my number")+'</button>'+
+ '<p class="sub" id="numberHint">Your number stays on this screen and is never saved or shared by the game.</p>'+
+ '<button class="btn" id="blessBtn" type="button">'+(enchanted?"Cast another lucky spell":"Get my lucky spell")+'</button>'+
  '<p class="sub" id="numberError" role="status"></p>';
  if(enchanted){
  const spell=BLESSINGS[M.spell];
- html+='<div class="bless-card" role="status"><p class="bless-fairy">✦ A lucky spell for ✦</p><div class="bless-num">No. '+esc(M.number)+'</div><p class="bless-text">'+esc(spell)+'</p><p class="fairy-signoff">A little magic, just for you. 🍀</p></div>'+
+ html+='<div class="bless-card" role="status"><p class="bless-fairy">Your lucky spell for</p><div class="bless-num">No. '+esc(M.number)+'</div><p class="bless-text">'+esc(spell)+'</p><p class="fairy-signoff">A little magic, just for you.</p></div>'+
  '<p class="sub">A shared or saved card contains the message, not your number.</p>'+shareRow(spell,"A little fairy magic",[spell]);
  }
  app.innerHTML=html+"</section>";
@@ -331,7 +390,7 @@ function renderWyr(){
   if(!M) M = { i:0, questions:shuffle(WYR).slice(0,10), picked:null };
   let html = gameHead("🤔", T2.title, T2.sub);
   if(M.i >= M.questions.length){
-    html += '<section class="panel champion"><span class="crown">🎀</span><h2>Ten choices complete!</h2><p>No right or wrong answers. Every dancer is different.</p><button class="btn mint" id="againBtn" type="button">🔁 Play another round</button></section>';
+    html += '<section class="panel champion"><h2>Ten choices complete!</h2><p>No right or wrong answers. Every dancer is different.</p><button class="btn mint" id="againBtn" type="button">Play another round</button></section>';
     app.innerHTML=html;
     $("#againBtn").onclick=()=>{ M=null; render(); };
     return;
@@ -343,8 +402,8 @@ function renderWyr(){
     '<span class="wyr-or">or</span>' +
     '<button class="wyr-card b'+(M.picked==="b"?" picked":"")+'" type="button" data-p="b" '+(M.picked?"disabled":"")+">"+esc(L(q.b))+"</button></div>";
   if(M.picked){
-    html +=       '<p class="reaction">💬 '+esc(L(M.picked==="a" ? q.lineA : q.lineB))+"</p>" +
-      '<button class="btn mint" id="nextBtn" type="button">▶ '+esc(gt().next)+"</button>";
+    html +=       '<p class="reaction">'+esc(L(M.picked==="a" ? q.lineA : q.lineB))+"</p>" +
+      '<button class="btn mint" id="nextBtn" type="button">'+esc("Next choice")+"</button>";
   }
   app.innerHTML = html; bindBack();
   app.querySelectorAll(".wyr-card").forEach(b=>b.onclick=()=>{
@@ -395,15 +454,15 @@ function renderBingo(){
  const count=M.marked.filter((v,i)=>v&&M.items[i]!==-1).length;
  const total=M.items.filter(v=>v!==-1).length, full=count===total;
  const lines=bingoLines(M.marked,M.size), score=count+" of "+total+" spotted";
- let html=gameHead("🎯","Feis Bingo","Look around the hall. Tap what you spot!")+
- '<div class="mode-switch"><button type="button" class="mode-btn" data-size="4" aria-pressed="'+(M.size===4)+'">4 × 4 · Easy</button><button type="button" class="mode-btn" data-size="5" aria-pressed="'+(M.size===5)+'">5 × 5 · Classic</button></div>'+
+ let html=gameHead("","Feis Bingo","Look around the feis hall and tap a square whenever you spot that item. Get a row, column or diagonal to win!")+
+ '<div class="mode-switch"><button type="button" class="mode-btn" data-size="4" aria-pressed="'+(M.size===4)+'">4 × 4 · Easy to read</button><button type="button" class="mode-btn" data-size="5" aria-pressed="'+(M.size===5)+'">5 × 5 · Classic</button></div>'+
  '<p class="status">'+esc(score)+'</p>';
  if(full)html+='<p class="bingo-win">'+esc(T2.full)+'</p>';
  else if(lines.length)html+='<p class="bingo-win">'+esc(T2.line)+'</p>';
  html+='<div class="bingo bingo-'+M.size+'">'+M.items.map((item,i)=>
  '<button class="bingo-cell'+(M.marked[i]?' marked':'')+(item===-1?' free':'')+'" type="button" data-i="'+i+'" aria-pressed="'+M.marked[i]+'" '+(item===-1?'disabled':'')+'>'+(item===-1?'⭐<span>FREE</span>':esc(BINGO_ITEMS[item]))+'</button>').join("")+'</div>'+
  '<label class="save-setting"><input type="checkbox" id="rememberBingo" '+(M.remember?'checked':'')+'><span><strong>Remember my card for 24 hours</strong><small>Optional. On this device only.</small></span></label>'+
- '<p id="bingoNotice" class="sub" role="status"></p><button class="btn ghost" id="newBtn" type="button">🔁 New card</button>'+
+ '<p id="bingoNotice" class="sub" role="status"></p><button class="btn ghost" id="newBtn" type="button">New card</button>'+
  shareRow(T2.shareText,T2.title,[score]);
  app.innerHTML=html;
  app.querySelectorAll(".bingo-cell").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.i);if(M.items[i]===-1)return;M.marked[i]=!M.marked[i];const ok=saveBingo();render();if(!ok)$("#bingoNotice").textContent="This browser could not save the card.";});
@@ -421,11 +480,11 @@ function renderMum(){
   if(M.i >= MUM_Q.length){
     const high=Math.max(...Object.values(M.scores)), leaders=Object.keys(M.scores).filter(k=>M.scores[k]===high);
     const type=leaders.length===1?MUM_TYPES[leaders[0]]:{name:"The All-Rounder",desc:leaders.map(k=>MUM_TYPES[k].name).join(" + ")+". A brilliant blend of feis-day superpowers."};
-    html += '<section class="panel champion"><span class="crown">💐</span>' +
+    html += '<section class="panel champion">' +
       '<img src="'+DANCERS[2]+'" alt="">' +
       '<p class="sub">'+esc(T2.result)+"</p><h2>"+esc(L(type.name))+"</h2>" +
       '<p class="sub">'+esc(L(type.desc))+"</p>" +
-      '<button class="btn mint" id="againBtn" type="button">🔁 '+esc(gt().again)+"</button>" +
+      '<button class="btn mint" id="againBtn" type="button">'+esc(gt().again)+"</button>" +
       shareRow(T2.shareText, T2.title, [L(type.name), L(type.desc)]) + "</section>";
     app.innerHTML = html; bindBack();
     $("#againBtn").onclick = ()=>{ M = null; render(); };
@@ -452,15 +511,15 @@ function renderMemory(){
  const app=$("#app");
  if(!M)M=memoryState();
  const done=M.matched.length===M.pairs*2;
- app.innerHTML=gameHead("🧩","Feis Memory Match","Flip two cards. Find matching pairs at your own pace.")+
- '<div class="mode-switch"><button type="button" class="mode-btn" data-pairs="6" aria-pressed="'+(M.pairs===6)+'">6 pairs</button><button type="button" class="mode-btn" data-pairs="10" aria-pressed="'+(M.pairs===10)+'">10 pairs</button></div>'+
+ app.innerHTML=gameHead("","Irish Dance Memory Match","Tap two cards to reveal their pictures. Matching cards stay face up. Find all the pairs at your own pace.")+
+ '<div class="mode-switch"><button type="button" class="mode-btn" data-pairs="6" aria-pressed="'+(M.pairs===6)+'">6 pairs · Easy</button><button type="button" class="mode-btn" data-pairs="10" aria-pressed="'+(M.pairs===10)+'">10 pairs · Challenge</button></div>'+
  '<p class="status">'+M.matched.length/2+' of '+M.pairs+' pairs found</p>'+
  '<div class="memory-grid">'+M.deck.map((v,i)=>{
  const matched=M.matched.includes(i),open=matched||M.open.includes(i);
  return '<button type="button" class="memory-cell'+(open?' revealed':'')+(matched?' matched':'')+'" data-m="'+i+'" aria-label="Card '+(i+1)+(open?": "+MATCH_ICONS[v][1]:"")+" "+(matched?"matched":"")+'" '+(matched||M.open.includes(i)||M.open.length===2?"disabled":"")+'>'+ (open?MATCH_ICONS[v][0]:"✦")+'</button>';
  }).join("")+'</div>'+
  (done?'<p class="bingo-win">🎉 All pairs! Brilliant matching.</p>':'')+
- '<button class="btn ghost" id="memoryAgain" type="button">🔁 New game</button>';
+ '<button class="btn ghost" id="memoryAgain" type="button">New game</button>';
  app.querySelectorAll(".memory-cell").forEach(b=>b.onclick=()=>{
  const index=Number(b.dataset.m); if(M.open.length>=2||M.matched.includes(index)||M.open.includes(index))return;
  M.open.push(index);
@@ -486,12 +545,12 @@ const PERSONALITY_QUESTIONS=[
 ];
 function renderPersonality(){
  const app=$("#app"); if(!M)M={i:0,scores:[0,0,0,0]};
- let html=gameHead("🌟","Your Feis Personality","A just-for-fun quiz about what makes you shine.");
+ let html=gameHead("","What Kind of Dancer Are You?","Choose one answer to each of five questions to discover a feis-day strength. Just for fun — every dancer has many strengths.");
  if(M.i===PERSONALITY_QUESTIONS.length){
  const high=Math.max(...M.scores), leaders=PERSONALITIES.filter((_,i)=>M.scores[i]===high);
  const p=leaders.length===1?leaders[0]:["A mix of superpowers",leaders.map(x=>x[0]).join(" + ")+". You bring a lovely combination of strengths."];
- html+='<section class="panel champion"><span class="crown">🌟</span><h2>'+esc(p[0])+'</h2><p>'+esc(p[1])+'</p><p class="sub">Every dancer has a mix of strengths.</p><button class="btn mint" id="personAgain" type="button">Play again</button>'+shareRow("Discover your feis personality!", "Your Feis Personality",p)+'</section>';
- app.innerHTML=html; $("#personAgain").onclick=()=>{M=null;render();};bindShare("Discover your feis personality!","Your Feis Personality",p);return;
+ html+='<section class="panel champion"><h2>'+esc(p[0])+'</h2><p>'+esc(p[1])+'</p><p class="sub">Every dancer has a mix of strengths.</p><button class="btn mint" id="personAgain" type="button">Play again</button>'+shareRow("Discover your feis-day strength!", "What Kind of Dancer Are You?",p)+'</section>';
+ app.innerHTML=html; $("#personAgain").onclick=()=>{M=null;render();};bindShare("Discover your feis-day strength!","What Kind of Dancer Are You?",p);return;
  }
  const q=PERSONALITY_QUESTIONS[M.i];
  app.innerHTML=html+'<p class="status">Question '+(M.i+1)+' of '+PERSONALITY_QUESTIONS.length+'</p><div class="prompt-card">'+esc(q[0])+'</div><div class="hand">'+q[1].map((v,i)=>'<button class="answer" type="button" data-p="'+i+'">'+esc(v)+'</button>').join("")+'</div>';
