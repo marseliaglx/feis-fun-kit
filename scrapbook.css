@@ -174,3 +174,57 @@ footer{font-size:15px;line-height:1.5;max-width:760px}
 
 /* Keep decorative patterns in the illustrations, away from body copy. */
 .menu .menu-card{background-image:none}
+
+/* Candy-pastel colour refresh: cool clean whites, strawberry pink and sky blue.
+   No brown, olive or beige surfaces. Retains the larger activity UX. */
+:root{--ink:#38314e;--muted:#665c7b;--line:#ded6ef;--white:#fff;--bg:#fffafd;--pink:#a13676;--pink-soft:#ffe1f0;--lav:#68499b;--lav-soft:#eee7ff;--mint:#26685e;--mint-soft:#d9f6ec;--butter:#55416c;--butter-soft:#fff1b9}
+html,body{background:#fffbfe;color:var(--ink)}
+h1,h2,.brand{color:#38314e}
+.splash{background-color:#e4f2ff;background-image:repeating-linear-gradient(90deg,#a8d1f657 0 16px,transparent 16px 32px),repeating-linear-gradient(0deg,#a8d1f657 0 16px,transparent 16px 32px);border:2px solid #b1d5f3;box-shadow:4px 5px 0 #d9eafb}
+.splash-copy{background:#fffefe;border:2px dashed #c0b9e8;box-shadow:0 0 0 5px #fffefe}
+.splash-copy::before{background:#fff0aebe;border-color:#e8c979}.splash-copy::after{background:#f9b9dece;border-color:#e9a1ca}
+.splash h1{color:#393255}.splash h1 span:not(.title-spark){color:#d44799}
+.splash-tag{color:#5d467d}.splash-line{color:#615974}
+.splash-trio img{border-color:white;background:white;box-shadow:0 0 0 1.5px #c5b9df,2px 4px 0 #c5b9df66}
+.menu-heading h2{color:#40375c}.menu-heading>span{color:#665c7b}
+.tone-butter{--tile:#fff2b7;--edge:#e5ca70;--accent:#5d4778;--wash:#ffdb735c;--shadow-tile:#f1e4b7;--button:#ffed9e}
+.tone-mint{--tile:#dbf7ee;--edge:#a3d8c6;--accent:#296b61;--wash:#93dec65c;--shadow-tile:#cceee4;--button:#c3efdf}
+.tone-sky{--tile:#dceeff;--edge:#a4cbee;--accent:#345c89;--wash:#98c9f35c;--shadow-tile:#d0e8fb;--button:#cbe5fd}
+.tone-lav{--tile:#ece3ff;--edge:#c9b8f1;--accent:#634397;--wash:#c2aaf25c;--shadow-tile:#e0d1fb;--button:#e2d4fc}
+.tone-pink{--tile:#ffe1f1;--edge:#efaed0;--accent:#933164;--wash:#f3a5cf5c;--shadow-tile:#f9cde6;--button:#fbc6e3}
+.tone-peach{--tile:#ffe2e7;--edge:#f0b5c2;--accent:#963d65;--wash:#f4a8ba5c;--shadow-tile:#f8d7e1;--button:#fbd2e0}
+.menu .menu-card{background:#fff;border:1.5px solid var(--edge);background-image:none;box-shadow:3px 4px 0 var(--shadow-tile)}
+.menu-card strong{color:#40375c}.menu-card .menu-blurb{color:#5d566e}
+.activity-time{color:var(--accent)}
+.activity-cta{background:var(--button);border:1.5px solid var(--edge);color:var(--accent)}
+.activity-cta span{color:var(--accent)}.activity-art{background-color:var(--tile);border-color:var(--edge)}
+.art-ticket,.art-bingo,.art-pair i,.art-choice i,.art-cards i,.art-cards i:nth-child(3),.art-quiz,.art-parent i{background:#fff;color:var(--accent)}
+.art-ticket i{color:#b680d5}.art-bingo i.checked{background:#afe4d4;color:#235c52}
+.art-choice i+i{background:#dfd3f8}.art-cards i:nth-child(2){background:#ffc9e6}
+.top{background:#fffafd;border-color:#e2d9f3}.brand .spark{border:1px solid #e8acd0;background:#ffe0f1;color:#ad3e83}
+.head-home{background:#f6eeff;color:#604185;border-color:#cdb9ef;box-shadow:2px 2px 0 #e9dcff}
+.hero,.hero.mini{background:#eee7ff;border-color:#c9b7ec;box-shadow:2px 3px 0 #e2d5fa}
+.hero h1{color:#463464}.hero p{color:#534b6b}.hero .trio img{border-color:white;box-shadow:0 0 0 1px #cab8ec,2px 3px 0 #e1d4fa}
+.panel,.how,.privacy-page{background:#fff;border-color:#dfd3ef;box-shadow:3px 3px 0 #f0e5f7}
+.panel p,.how li,.panel .sub,.sub{color:#514962}
+.btn{background:#f8bcde;color:#702456;border:1.5px solid #e49bc6;box-shadow:0 3px 0 #e7a5cb}
+.btn.lav{background:#e2d2ff;color:#5d3b88;border-color:#cbb6f1;box-shadow:0 3px 0 #ccb5f1}
+.btn.mint{background:#c9f1e4;color:#245e55;border-color:#a6dacb;box-shadow:0 3px 0 #a6dacb}
+.btn.ghost{color:#5c476e;background:#fff;border-color:#d6c6e8;box-shadow:0 2px 0 #e6d9f2}
+.prompt-card{background:#f0e8ff;border-color:#c1a8eb;color:#49356b;box-shadow:3px 3px 0 #e5d8fb}
+.prompt-card .tag{color:#684c9b}
+.answer,.player,.char,.rival,.memory-cell,.bingo-cell,.wyr-card{border-color:#d3c5eb;box-shadow:0 2px 0 #e9dff6;color:#423952}
+.answer,.player,.bingo-cell,.memory-cell.revealed{background:#fff}
+.char{background:#ffe5f2}.rival,.reaction{background:#eee6ff;color:#5b477c}
+.wyr-card{background:#ffe0f0}.wyr-card.b,.memory-cell.matched,.bingo-cell.marked,.answer.picked,.answer.mine{background:#d7f6eb;border-color:#98d7c3}
+.memory-cell{background-color:#e9e1ff;background-image:repeating-linear-gradient(0deg,#b79beb38 0 9px,transparent 9px 18px),repeating-linear-gradient(90deg,#b79beb38 0 9px,transparent 9px 18px)}
+.memory-cell.revealed,.memory-cell.matched{background-image:none}.memory-cell.matched{background:#d7f6eb}
+.bingo-cell.free,.answer.winner,.player.judge{background:#fff2b7;border-color:#e5ca70}
+.player .score{background:#f0e4ff}.player.me{border-color:#edaed2}
+.bingo-win{color:#9e3579}.mode-btn{background:#fff;color:#5a4878;border-color:#d7c5ef}.mode-btn[aria-pressed="true"]{background:#e8dcff;color:#543980;border-color:#bca2e8}
+.save-setting{background:#f4eeff;border-color:#dacfef}.number-ticket{background:#fff;color:#5d427e;border-color:#c3b0e9;box-shadow:3px 3px 0 #e5d8fa}
+.num-input{background:#f8f2ff;color:#45335e;border-color:#c7b1ea}
+.bless-card{background-color:#fff1c8;background-image:repeating-linear-gradient(0deg,#efd98555 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#efd98555 0 1px,transparent 1px 22px);border-color:#e0c676;box-shadow:3px 3px 0 #f5e6b2}
+.bless-card .bless-text{background:#fff;color:#4f4267}.bless-num{background:#fff;color:#a4367d;border-color:#edb3d3}.bless-fairy,.fairy-signoff{color:#8e3872}
+footer,.offline-info{color:#665c7b}footer a,footer button{color:#67459a}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8b5bc7;outline-offset:3px}
