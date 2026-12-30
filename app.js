@@ -236,7 +236,7 @@ const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
 /* ---------- game state (memory only, nothing stored) ---------- */
 let G = null;
-let view = "home"; /* home | robot | bless | wyr | bingo | daily | mum */
+let view = "home"; /* home | robot | bless | wyr | bingo | memory | personality | mum */
 function newGame(character, quick=false){
   const robots = ROBOTS.filter(r => r.name !== character.name).slice(0,3)
     .map(r => ({...r, score:0, isRobot:true}));
