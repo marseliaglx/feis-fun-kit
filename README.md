@@ -3,16 +3,20 @@
 Short Irish dancing games for waiting for feis results. Play: https://marseliaglx.github.io/feis-fun-kit/
 
 ## Games
-- Recall Me Maybe: solo cards against three fictional robot dancers. Three-round quick play or classic first to five.
-- Bless Your Number: a confidence card and tiny ritual, with an optional number shown only on screen.
-- Would You Rather: ten lighthearted choices, fictional reactions and a fun result; no simulated votes.
-- Feis Bingo: 24 things to spot and one free square, with progress saved on the device.
-- Daily Feis Giggle: rotating jokes and a little real-world challenge.
-- Feis Memory Match: six pairs, no timer.
-- Your Feis Personality: a playful five-question quiz focused on strengths.
-- Which Feis Mum Are You?: a six-question quiz for the cheer squad.
+- Recall Me Maybe: four-round quick play (everyone judges once), or classic first to five.
+- Bless Your Day: anonymous confidence card and tiny ritual.
+- Would You Rather: ten rotating lighthearted choices, fictional reactions, no fabricated personality assessment.
+- Feis Bingo: easy 4×4 or classic 5×5; optional 24-hour local save.
+- Daily Feis Giggle: 60 rotating jokes and a little challenge.
+- Feis Memory Match: six or ten pairs, no timer.
+- Your Feis Personality and Which Feis Mum Are You?: playful strengths quizzes.
 
-## Privacy
-No accounts, chat, public profiles, leaderboards, real-player matchmaking, ads, or analytics built into the games. Only Bingo board IDs and checked squares are stored in localStorage. Optional competitor numbers are held in memory and excluded from shared/saved cards. Sharing uses device tools, initiated by the player. GitHub Pages may process technical request information as the hosting provider.
+## Privacy and offline use
+No accounts, chat, public profiles, leaderboards, real-player matchmaking, ads, or analytics built into the games. No competitor number input. Bingo stores only card state when explicitly requested, and expires after 24 hours. Offline caching is enabled only on request, and can be removed. Sharing uses device tools, initiated by the player. GitHub Pages logs technical request information for security. See privacy.html.
 
-Plain HTML, CSS and JavaScript, with embedded dancer artwork. No new external dependencies. The earlier multiplayer room-code version was retired on 27 December 2026.
+## Technical
+Static HTML, CSS and JavaScript. Locally bundled Nunito and embedded dancer artwork. Manifest and opt-in service worker. No external runtime dependencies. The earlier multiplayer room-code version was retired on 27 December 2026.
+
+## Family pilot
+
+Use [TESTING.md](TESTING.md) to test on actual phones before wider promotion. The privacy notice needs an approved operator/contact before wider promotion.
