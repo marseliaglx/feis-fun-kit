@@ -29,20 +29,20 @@ const GT = {
 const gt = () => GT[lang];
 
 const MENU = [
-  { id:"robot", emoji:"🤖", tone:"pink", time:"⏱ 1–5+ min", title:"Recall Me Maybe",
+  { id:"robot", emoji:"🤖", tone:"pink", time:"1–5+ min", title:"Recall Me Maybe",
     blurb:"Out-funny three robots. Quick or classic game." },
-  { id:"bless", emoji:"✨", tone:"butter", time:"⏱ 30 seconds", title:"Bless Your Number",
+  { id:"bless", emoji:"✨", tone:"butter", time:"30 sec", title:"Bless Your Number",
     blurb:"A pocketful of courage. Number optional." },
-  { id:"wyr", emoji:"🤔", tone:"lav", time:"⏱ 1 minute", title:"Would You Rather",
-    blurb:"Ten impossible feis choices. Trust your gut, giggle, repeat." },
-  { id:"bingo", emoji:"🎯", tone:"mint", time:"⏱ All day", title:"Feis Bingo",
-    blurb:"Spot the hall classics, tap them off, shout bingo!" },
-  { id:"daily", emoji:"🃏", tone:"sky", time:"⏱ 1 minute", title:"Daily Feis Giggle",
-    blurb:"A fresh joke and a little challenge each day." },
-  { id:"memory", emoji:"🧩", tone:"mint", time:"⏱ 2 minutes", title:"Feis Memory Match", blurb:"Flip cards and find six matching pairs." },
-  { id:"personality", emoji:"🌟", tone:"lav", time:"⏱ 1 minute", title:"Your Feis Personality", blurb:"Discover your dancer superpower." },
-  { id:"mum", emoji:"💐", tone:"peach", time:"⏱ 1 minute", title:"Which Feis Mum Are You?",
-    blurb:"Six questions, one very accurate, very loving result." }
+  { id:"wyr", emoji:"🤔", tone:"lav", time:"1 min", title:"Would You Rather",
+    blurb:"Ten tricky feis choices." },
+  { id:"bingo", emoji:"🎯", tone:"mint", time:"All day", title:"Feis Bingo",
+    blurb:"Spot feis hall classics." },
+  { id:"daily", emoji:"🃏", tone:"sky", time:"1 min", title:"Daily Feis Giggle",
+    blurb:"A daily joke and tiny challenge." },
+  { id:"memory", emoji:"🧩", tone:"mint", time:"2 min", title:"Feis Memory Match", blurb:"Find six matching pairs." },
+  { id:"personality", emoji:"🌟", tone:"lav", time:"1 min", title:"Your Feis Personality", blurb:"Discover your dancer superpower." },
+  { id:"mum", emoji:"💐", tone:"peach", time:"1 min", title:"Which Feis Mum Are You?",
+    blurb:"Find your feis mum type." }
 ];
 
 /* ---------- Bless Your Number: number only, no name, no category ---------- */
@@ -258,7 +258,7 @@ function bindBack(){
   const b = $("#homeBtn"); if(b) b.onclick = ()=>{ clearTimers(); view = "home"; M = null; render(); };
 }
 function gameHead(emoji, title, sub){
-  return backHtml() + '<section class="hero mini"><h1>'+emoji+" "+esc(title)+"</h1><p>"+esc(sub)+"</p></section>";
+  return backHtml() + '<section class="hero mini"><span class="game-emblem" aria-hidden="true">'+emoji+'</span><h1>'+esc(title)+"</h1><p>"+esc(sub)+"</p></section>";
 }
 function shareRow(text, cardTitle, cardLines){
   return '<div class="share-row">' +
@@ -316,23 +316,20 @@ function wrapText(x, text, cx, y, maxW, lh){
 /* ---------- home menu ---------- */
 function renderHome(){
   const app = $("#app");
-  
   app.innerHTML =
-    '<section class="splash">' +
-    "<h1>Feis Fun Kit</h1>" +
-    '<p class="splash-tag">'+esc(gt().tagline)+"</p>" +
+    '<section class="splash"><div class="splash-copy">' +
+    '<h1>Feis <span>Fun</span> Kit<span class="title-spark" aria-hidden="true">✦</span></h1>' +
+    '<p class="splash-tag">Waiting for results just got a lot more fun.</p>' +
+    '<p class="splash-line">You’ve done the brave part. Now take a breath and enjoy a little game.</p></div>' +
     '<div class="trio splash-trio">' +
-    DANCERS.map((d,i)=>'<img src="'+d+'" alt="Kawaii Irish dancer '+(i+1)+'">').join("") + "</div>" +
-    '<p class="splash-line">'+esc(gt().heroLine)+"</p>" +
-    '<p class="splash-pick">'+esc(gt().pick)+"</p></section>" +
+    DANCERS.map((d,i)=>'<img src="'+d+'" alt="Illustrated Irish dancer '+(i+1)+'">').join("") + '</div></section>' +
+    '<div class="menu-heading"><h2>Pick a game</h2><span>No sign-up needed.</span></div>' +
     '<div class="menu">' + MENU.map(g=>
       '<button class="menu-card tone-'+g.tone+'" type="button" data-g="'+g.id+'">' +
-      '<span class="menu-top"><span class="menu-emoji">'+g.emoji+"</span>" +
-      '<span class="menu-time">'+esc(g.time)+"</span></span>" +
-      "<strong>"+esc(g.title)+"</strong><span class=\"menu-blurb\">"+esc(g.blurb)+"</span>" +
-      '<span class="menu-go">Play →</span></button>'
-    ).join("") + "</div>" +
-    '';
+      '<span class="menu-top"><span class="menu-emoji" aria-hidden="true">'+g.emoji+'</span><span class="menu-time">'+esc(g.time)+'</span></span>' +
+      '<strong>'+esc(g.title)+'</strong><span class="menu-blurb">'+esc(g.blurb)+'</span>' +
+      '<span class="menu-go" aria-hidden="true">Play <span>→</span></span></button>'
+    ).join("") + '</div>';
   app.querySelectorAll(".menu-card").forEach(b=>b.onclick=()=>{
     view = b.dataset.g; M = null; G = null; clearTimers(); render();
     window.scrollTo(0,0);
