@@ -22,7 +22,7 @@ const GT = {
     pick:"Pick a game. No sign-up needed.",
     cheer:["Brave feet, happy heart. You belong here.","Kind dancers shine the brightest.","One breath, one smile, one little game."],
     allGames:"All games", back:"← All games",
-    share:"Share link", copy:"Copy link", save:"Save result card", copied:"Copied!",
+    share:"Share", copy:"Copy text & link", save:"Save result card", copied:"Copied!",
     again:"Play again", newCard:"New card", next:"Next",
     foot:"Made with love for dancers and their cheer squads. No accounts, chat or advertising." }
 };
@@ -358,30 +358,30 @@ function renderBless(){
  const app=$("#app");
  if(!M)M={number:"",spell:-1};
  const enchanted=M.spell>=0;
- let html=gameHead("","Enchant Your Competition Number","Enter the number you pin to your costume at a feis. Get a personalised good-luck message before you dance or while you wait.")+
- '<section class="panel bless-panel"><div class="number-ticket" aria-hidden="true"><span>FEIS</span><strong>123</strong><small>COMPETITION NUMBER</small></div>'+
+ const chooseSpell=()=>{M.spell=pick(BLESSINGS.map((_,i)=>i).filter(i=>i!==M.spell));render();const result=$("#spellResult");if(result)result.focus({preventScroll:true});window.scrollTo(0,0);};
+ let html=gameHead("","Enchant Your Competition Number",enchanted?"Your little good-luck moment is ready.":"Enter the number you pin to your costume at a feis. Get a personalised good-luck message before you dance or while you wait.");
+ if(enchanted){
+  const spell=BLESSINGS[M.spell];
+  app.innerHTML=html+'<section class="panel bless-panel"><div class="bless-card" role="status"><h2 id="spellResult" tabindex="-1">Your lucky spell</h2><div class="bless-num">No. '+esc(M.number)+'</div><p class="bless-text">'+esc(spell)+'</p><p class="fairy-signoff">A little magic, just for you.</p></div>'+
+  '<button class="btn" id="blessBtn" type="button">Cast another lucky spell</button><button class="btn ghost" id="changeNumber" type="button">Change competition number</button>'+
+  '<p class="sub">A shared or saved card contains the message, not your number.</p>'+shareRow(spell,"A little fairy magic",[spell])+'</section>';
+  $("#blessBtn").onclick=chooseSpell;
+  $("#changeNumber").onclick=()=>{M.spell=-1;render();const input=$("#numInput");if(input){input.focus({preventScroll:true});input.select();}window.scrollTo(0,0);};
+  bindShare(spell,"A little fairy magic",[spell]);return;
+ }
+ app.innerHTML=html+'<section class="panel bless-panel"><div class="number-ticket" aria-hidden="true"><span>FEIS</span><strong>123</strong><small>COMPETITION NUMBER</small></div>'+
  '<label class="number-label" for="numInput">Your competition number</label>'+
  '<input class="num-input" id="numInput" type="text" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" autocomplete="off" placeholder="e.g. 123" value="'+esc(M.number)+'" aria-describedby="numberHint">'+
  '<p class="sub" id="numberHint">Your number stays on this screen and is never saved or shared by the game.</p>'+
- '<button class="btn" id="blessBtn" type="button">'+(enchanted?"Cast another lucky spell":"Get my lucky spell")+'</button>'+
- '<p class="sub" id="numberError" role="status"></p>';
- if(enchanted){
- const spell=BLESSINGS[M.spell];
- html+='<div class="bless-card" role="status"><p class="bless-fairy">Your lucky spell for</p><div class="bless-num">No. '+esc(M.number)+'</div><p class="bless-text">'+esc(spell)+'</p><p class="fairy-signoff">A little magic, just for you.</p></div>'+
- '<p class="sub">A shared or saved card contains the message, not your number.</p>'+shareRow(spell,"A little fairy magic",[spell]);
- }
- app.innerHTML=html+"</section>";
+ '<button class="btn" id="blessBtn" type="button">Get my lucky spell</button><p class="sub" id="numberError" role="status"></p></section>';
  const input=$("#numInput");
  input.oninput=()=>{input.value=input.value.replace(/[^0-9]/g,"").slice(0,5);$("#numberError").textContent="";};
  $("#blessBtn").onclick=()=>{
  const number=input.value.trim();
  if(!/^[0-9]{1,5}$/.test(number)){ $("#numberError").textContent="Enter your competition number first.";input.focus();return;}
- M.number=number;
- const next=pick(BLESSINGS.map((_,i)=>i).filter(i=>i!==M.spell));
- M.spell=next;render();
+ M.number=number;chooseSpell();
  };
  input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#blessBtn").onclick();}};
- if(enchanted){const spell=BLESSINGS[M.spell];bindShare(spell,"A little fairy magic",[spell]);}
 }
 
 /* Would You Rather */
