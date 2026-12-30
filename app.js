@@ -343,7 +343,7 @@ function render(){
   document.documentElement.lang = lang;
   $("#footNote").textContent = view === "robot" ? t().foot : gt().foot;
   const hb = $("#headHome");
-  if(hb){ hb.textContent = "🏠 " + gt().allGames; hb.hidden = view==="home"; }
+  if(hb){ hb.textContent = "← " + gt().allGames; hb.hidden = view==="home"; }
   if(view === "home") return renderHome();
   if(view !== "robot") return renderMini();
   const app = $("#app");
