@@ -56,25 +56,25 @@ const ROBOTS = [
 
 const T = {
   en: {
-    title:"Recall Me Maybe", edition:"Robot Edition",
-    tagline:"Waiting for results just got a lot more fun.",
+    title:"Recall Me Maybe: Card Game", edition:"Robot Edition",
+    tagline:"Choose funny answers to Irish dancing prompts and compete against three computer-controlled dancers.",
     howTitle:"How to play",
-    how:["Pick your dancer","Play your funniest card","The judge picks a favourite. Choose a quick or classic game."],
-    pickDancer:"Who are you today?",
-    pickDancerSub:"Tap a dancer. No typing, no sign-up, just play.",
-    meetRobots:"Your robot rivals",
+    how:["Choose your dancer below, then choose a four-round game or a classic game.","When a computer dancer is judging, pick the answer card that best completes the prompt.","When it is your turn to judge, choose the funniest answer. Earn a point when your card wins."],
+    pickDancer:"Choose your dancer",
+    pickDancerSub:"Tap one of the characters to start. Your opponents are computer players, not real people.",
+    meetRobots:"Meet your computer opponents",
     start:"Start the game",
     you:"You", robot:"robot",
     round:"Round", firstTo:"First to "+WIN_SCORE+" wins",
     promptTag:"Prompt card",
-    youJudge:"You are the judge! 👑",
+    youJudge:"Your turn to judge!",
     youJudgeSub:"The robots played their cards. Tap the funniest one.",
-    judgeIs:n=>n+" is judging 👑",
+    judgeIs:n=>n+" is judging",
     pickCard:"Pick your funniest card",
     pickSub:n=>n+" will choose the winner. Make them laugh!",
     thinking:"The robots are choosing…",
     revealing:"Cards on the table!",
-    winnerIs:n=>n+" wins the round! 🎉",
+    winnerIs:n=>n+" wins the round!",
     yourCard:"Your card",
     nextRound:"Next round",
     championYou:"You are the Feis Champion! 🏆",
@@ -352,8 +352,7 @@ function render(){
     app.innerHTML = backHtml() +
       '<section class="hero"><div class="trio">' +
       DANCERS.map(d=>'<img src="'+d+'" alt="">').join("") + "</div>" +
-      '<p class="edition">✦ Feis Fun Kit · '+esc(t().edition)+' 🤖</p>' +
-      "<h1>"+esc(t().title)+"</h1><p>"+esc(t().tagline)+"</p></section>" +
+      '<h1 tabindex="-1">'+esc(t().title)+"</h1><p>"+esc(t().tagline)+"</p></section>" +
       '<section class="how"><h2>'+esc(t().howTitle)+"</h2><ol>" +
       t().how.map(h=>"<li>"+esc(h)+"</li>").join("") + "</ol></section>" +
       '<section class="panel"><h2>'+esc(t().pickDancer)+"</h2>" +
@@ -370,13 +369,13 @@ function render(){
 
   if(G.screen==="intro"){
     app.innerHTML =
-      '<section class="panel"><h2>🎀 '+esc(t().meetRobots)+"</h2>" +
+      '<section class="panel"><h2>'+esc(t().meetRobots)+"</h2>" +
       '<div class="rivals">' + G.players.slice(1).map(r=>
-        '<div class="rival">' + avatarImg(r) + "<div><strong>"+esc(r.name)+" 🤖</strong>" +
+        '<div class="rival">' + avatarImg(r) + "<div><strong>"+esc(r.name)+"</strong>" +
         "<p>"+esc(r.trait[lang])+"</p></div></div>").join("") + "</div>" +
-      '<p class="status">'+esc(G.players[0].name)+" ⭐ · "+"Choose your game length</p>" +
-      '<button class="btn mint" id="quickBtn" type="button">▶ Quick game · 4 rounds</button>' +
-      '<button class="btn lav" id="startBtn" type="button">▶ Classic · First to 5</button>' +
+      '<p class="status">'+esc(G.players[0].name)+" · "+"Choose your game length</p>" +
+      '<button class="btn mint" id="quickBtn" type="button">Start quick game · 4 rounds</button>' +
+      '<button class="btn lav" id="startBtn" type="button">Start classic game · First to 5 points</button>' +
       '<button class="btn ghost" id="backBtn" type="button">'+esc(t().changeDancer)+"</button></section>";
     $("#startBtn").onclick = ()=>{ G.quick=false; startRound(); };
     $("#quickBtn").onclick = ()=>{ G.quick=true; startRound(); };
@@ -399,7 +398,7 @@ function render(){
   }
 
   if(G.screen==="thinking"){
-    html += '<p class="status">🤖 '+esc(t().thinking)+"</p>" +
+    html += '<p class="status">'+esc(t().thinking)+"</p>" +
       '<div class="thinking-row">' + G.players.slice(1).map(r=>avatarImg(r,"bob")).join("") + "</div>";
     app.innerHTML = html;
     return;
@@ -411,7 +410,7 @@ function render(){
       html += '<p class="status">'+esc(t().youJudge)+
         '<span class="sub">'+esc(t().youJudgeSub)+"</span></p>";
     } else {
-      html += '<p class="status">👑 '+esc(t().judgeIs(judge.name))+"</p>" + reactionHtml();
+      html += '<p class="status">'+esc(t().judgeIs(judge.name))+"</p>" + reactionHtml();
     }
     html += '<div class="hand">' + subs.map(s=>
       '<button class="answer'+(s.player===0?" mine":"")+'" type="button" data-p="'+s.player+'" '+
@@ -428,20 +427,20 @@ function render(){
   if(G.screen==="roundEnd" || G.screen==="finished"){
     const winner = G.players[G.winnerIdx];
     const winSub = G.submissions.find(s=>s.player===G.winnerIdx);
-    html += '<p class="status">🎉 '+esc(t().winnerIs(winner.name))+"</p>" + reactionHtml() +
+    html += '<p class="status">'+esc(t().winnerIs(winner.name))+"</p>" + reactionHtml() +
       '<div class="hand one"><div class="answer winner">' +
       esc(ANSWERS[lang][winSub.answer]) + "</div></div>";
     if(G.screen==="finished"){
       const champ = G.players[G.championIdx];
-      html += '<section class="panel champion"><span class="crown">👑</span>' +
+      html += '<section class="panel champion">' +
         (G.tied?"":avatarImg(champ)) +
         "<h2>"+esc(G.tied ? "It’s a tie! 🎉" : G.championIdx===0 ? "You win the card game! 🏆" : champ.name+" wins the card game! 🏆")+"</h2>" +
         '<p class="sub">'+esc(G.tied ? "A shared victory for the dance crew." : G.championIdx===0 ? t().champSubYou : "A good game! Try again whenever you like.")+"</p>" +
-        '<button class="btn mint" id="againBtn" type="button">🔁 '+esc(t().playAgain)+"</button>" +
-        '<button class="btn lav" id="shareBtn" type="button">📤 '+esc(t().share)+"</button>" +
+        '<button class="btn mint" id="againBtn" type="button">'+esc(t().playAgain)+"</button>" +
+        '<button class="btn lav" id="shareBtn" type="button">'+esc(t().share)+"</button>" +
         '<button class="btn ghost" id="backBtn" type="button">'+esc(t().changeDancer)+"</button></section>";
     } else {
-      html += '<button class="btn mint" id="nextBtn" type="button">▶ '+esc(t().nextRound)+"</button>";
+      html += '<button class="btn mint" id="nextBtn" type="button">'+esc(t().nextRound)+"</button>";
     }
     app.innerHTML = html;
     const nb=$("#nextBtn"); if(nb) nb.onclick=startRound;
