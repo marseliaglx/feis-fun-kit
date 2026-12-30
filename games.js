@@ -29,70 +29,38 @@ const GT = {
 const gt = () => GT[lang];
 
 const MENU = [
-  { id:"robot", emoji:"🤖", tone:"pink", time:"1–5+ min", title:"Recall Me Maybe",
-    blurb:"Out-funny three robots. Quick or classic game." },
-  { id:"bless", emoji:"✨", tone:"butter", time:"30 sec", title:"Bless Your Day",
-    blurb:"A pocketful of courage for your feis." },
-  { id:"wyr", emoji:"🤔", tone:"lav", time:"1 min", title:"Would You Rather",
-    blurb:"Ten tricky feis choices." },
+  { id:"bless", emoji:"✨", tone:"butter", time:"30 sec", title:"Enchant Your Number",
+    blurb:"A little fairy magic and good luck for your feis." },
   { id:"bingo", emoji:"🎯", tone:"mint", time:"All day", title:"Feis Bingo",
     blurb:"Spot feis hall classics." },
-  { id:"daily", emoji:"🃏", tone:"sky", time:"1 min", title:"Daily Feis Giggle",
-    blurb:"A daily joke and tiny challenge." },
   { id:"memory", emoji:"🧩", tone:"mint", time:"2 min", title:"Feis Memory Match", blurb:"Choose six or ten matching pairs." },
+  { id:"wyr", emoji:"🤔", tone:"lav", time:"1 min", title:"Would You Rather",
+    blurb:"Ten tricky feis choices." },
+  { id:"robot", emoji:"🤖", tone:"pink", time:"1–5+ min", title:"Recall Me Maybe",
+    blurb:"Out-funny three robots. Quick or classic game." },
   { id:"personality", emoji:"🌟", tone:"lav", time:"1 min", title:"Your Feis Personality", blurb:"Discover your dancer superpower." },
   { id:"mum", emoji:"💐", tone:"peach", time:"1 min", title:"Which Feis Mum Are You?",
     blurb:"Find your feis mum type." }
 ];
 
-/* ---------- Bless Your Day: anonymous encouragement ---------- */
+/* ---------- Enchant Your Number: a lucky spell ---------- */
 const BLESSINGS = [
-  "Number {n}, the Feis Fairy has sprinkled a little courage over your shoes. If your tummy feels fluttery, that just means you care, and caring is a lovely thing. Breathe in the music, lift your chin, and let your feet tell the story they have practised so many times. Whatever happens, you belong on that stage.",
-  "Dear number {n}, your steps are already inside you, tucked safely in your feet. You do not have to be perfect, you only have to dance with your whole heart. Smile like the music is your friend, because it is. Someone who loves you is already so proud.",
-  "Number {n} has been blessed with a calm mind and a brave, happy heart. When the music starts, listen for the first beat and let it carry you. If a step wobbles, keep smiling and keep going, dancers do that all the time. One wobbly moment never tells the whole story.",
-  "The Feis Fairy has polished number {n} with sparkle and kindness. Before you dance, look around at your dance friends and remember you are all in this together. Cheer for them, and let their cheers fill you up too. Kind dancers shine the brightest of all.",
-  "Number {n}, those heavy shoes may feel big, but your courage is bigger. Every click you make is a little drumbeat saying, I am here, I can do this. Stand tall, shoulders down, heart open. The stage is lucky to have you today.",
-  "A soft cloud of calm now floats around number {n}. Waiting for results can feel very long, so fill the wait with snacks, giggles and being proud of dancing at all. You were brave enough to get up there, and that matters. Rest now, brave dancer, you have earned it.",
-  "Number {n}, the Fairy has tucked a tiny star into your wig for luck. Not luck that promises anything, just the warm kind that reminds you to believe in yourself. Dance for the joy of the music, for the friend beside you, for the little dancer you used to be. That joy is the real sparkle.",
-  "Blessed be number {n}, with steady feet and a smile that reaches your eyes. The adjudicator is just a person who loves dancing, so dance like you are sharing something you love. Your best is always enough for today. And today, your best is going to be beautiful to watch.",
-  "Number {n}, if nerves arrive, thank them politely and dance anyway. Nerves mean your heart is awake and ready. Think of your favourite step, the one that makes you grin, and let that feeling lead. You have practised, you have prepared, and now you get to enjoy it.",
-  "The Feis Fairy wraps number {n} in a hug made of courage and glitter. Backstage, be the dancer who smiles at someone new, because a friendly face can save a whole day. Then step out and shine in your own way. There is only one dancer exactly like you, and that is your superpower.",
-  "Number {n} is blessed with music in the feet and sunshine in the heart. When you hear your tune, imagine it is a path of light and you are skipping along it. Turn, leap, click, smile. Every dance is a small celebration, and you are invited.",
-  "Dear number {n}, remember how far you have come since your very first class. All those practices, all that trying again, brought you here. Be proud of the dancer you are becoming. Today is one more happy page in your story.",
-  "Number {n}, may your laces stay tied, your socks stay up and your smile stay easy. May you remember every step, and forgive yourself kindly if one goes wandering. Dancers are not robots, and that is wonderful. A real, joyful dance beats a perfect one every time.",
-  "The Fairy has sprinkled patience over number {n} for the long results wait. While you wait, celebrate your friends, hug your family and enjoy being part of this sparkly day. Results are only one small part of a feis. The dancing, the friends and the chips are the rest, and they are already yours.",
-  "Number {n}, stand like you mean it and smile like you love it, because you do. Your teacher believes in you, your family believes in you, and now the Fairy is adding a little extra belief on top. Take a deep breath and go and show them your dance. We are all cheering, quietly and loudly at once.",
-  "A blessing for number {n}: brave before the music, joyful during it, and proud afterwards, whatever the results sheet says. You danced, and dancing takes courage that not everyone has. Keep that proud feeling safe in your heart. It belongs to you and nobody can take it away.",
-  "Number {n}, imagine your courage as a warm light in your chest. With every breath it glows a little brighter, from your heart right down to your toes. When your number is called, carry that light onto the stage. Let everyone see how much you love to dance.",
-  "The Feis Fairy has blessed number {n} with kind thoughts. Be kind to the dancer beside you, kind to your friends waiting for results, and extra kind to yourself. Kindness makes the whole hall warmer. And a warm heart dances beautifully.",
-  "Number {n}, your wig is magnificent, your costume sparkles, but the best thing you are wearing is your brave face. Put it on with your smile and dance like the music was written just for you. If you forget a tiny bit, invent a happy bit and carry on. The Fairy will never tell.",
-  "Dear number {n}, today you get to do the thing you love, in front of people who love it too. That is a pretty magical day already. Dance big, dance happy, and finish with a smile that says, I did that. Then go and find your people for a hug.",
-  "Number {n} has been given an extra sprinkle of belief. Believe in your practice, believe in your feet, believe in the dancer you are becoming. Some dances feel easy and some feel wobbly, and both kinds help you grow. Every single one counts.",
-  "The Fairy whispers to number {n}: slow down, breathe, you have time. The music will wait for your first step, and your feet know the way. Look up, smile out, and enjoy being seen. This is your moment and it is a good one.",
-  "Number {n}, may you dance like nobody is marking you and everybody is cheering for you. Because in the ways that matter, they are. Your family, your friends and your teacher are proud before you even start. Let that love make your jumps a little higher.",
-  "A blessing of giggles for number {n}. Feis days are long and serious faces are everywhere, so your smile is a gift to the whole hall. Share it backstage, share it on stage, keep some for yourself. Happy dancers make happy dances.",
-  "Number {n}, the Fairy has tied your laces with courage and your heart with hope. Hope is a good thing to carry, as long as you remember your worth was never hanging on one result. You are loved, you are learning, you are shining. Now go and dance like it.",
-  "Dear number {n}, if today feels big, make it small: one breath, one step, one smile at a time. Big days are just lots of little moments holding hands. You can do the next little moment. And then the next one after that.",
-  "Number {n} is blessed with strong legs, a steady heart and friends who cheer too loudly. Lean on all three today. Dance your dance, clap for your friends, and soak up the sparkly chaos. This is the good stuff you will remember.",
-  "The Feis Fairy sends number {n} a pocketful of courage for the stage and a pocketful of patience for the wait. Use the courage first, save the patience for later, and keep a smile in the middle pocket. You have everything you need. Now, deep breath, chin up, and dance."
-];
-const RITUALS = [
-  "Three slow breaths: smell the flowers, blow out the candles, smile.",
-  "Wiggle your toes inside your shoes and tell them: we have got this.",
-  "Shoulders down, chin up, stand like a trophy for five seconds.",
-  "Smile at a friend backstage. Pass the courage on.",
-  "Think of your favourite step and do a tiny happy version of it.",
-  "Have a drink of water. Brave dancers hydrate.",
-  "Shake the nerves out of your hands like glitter.",
-  "Whisper to your number card: let us dance.",
-  "Picture your happiest dance moment and keep it in your pocket.",
-  "One happy hop, wherever you are standing. There, nerves loosened.",
-  "Name three things you are proud of. Quietly counts.",
-  "Roll your shoulders, loosen your jaw, let the smile arrive.",
-  "Tap your toes to an imaginary tune for ten seconds.",
-  "Give yourself a tiny round of applause. You earned it already.",
-  "Look for something sparkly and borrow a little of its shine.",
-  "Think of someone who believes in you and carry them with you."
+  "May your feet remember every step, your heart remember why you love dancing, and your smile stay with you long after the music ends.",
+  "A sprinkle of courage for the stage, a pinch of patience for the results, and a whole handful of joy for the journey.",
+  "May your nerves turn into butterflies that lift you a little higher. You've practised, you've prepared, and you belong out there.",
+  "Your lucky charm today is every time you showed up and tried again. Carry that with you when your music begins.",
+  "May your first step feel like home, your last step feel like a celebration, and everything in between be yours to enjoy.",
+  "Here's a little fairy dust for steady feet and a brave heart. You don't need a perfect dance to have a moment worth remembering.",
+  "May your laces stay tied, your socks stay up, and your confidence stay even when the butterflies arrive.",
+  "The music is waiting for you. Take one slow breath, trust the steps you've learned, and give yourself permission to enjoy them.",
+  "May the kindness you show other dancers come back to you today, and may you be just as kind to yourself.",
+  "Your sparkle isn't on your dress or your wig. It's the courage that brought you onto the stage. Keep shining in your own way.",
+  "May the stage feel a little less scary, the music a little more familiar, and the day a little more magical.",
+  "Fairy dust can't promise a trophy, but it can remind you of something true: a result never changes how much your effort matters.",
+  "May you find a reason to smile before the music, a moment to enjoy while dancing, and something to be proud of afterwards.",
+  "Whatever happens today, tuck the good moments into your pocket. They belong to you, no matter what the results say.",
+  "May your dance friends cheer loudly, your feet feel free, and your heart feel light. There's room for everyone to shine.",
+  "A tiny wish for you: dance bravely, breathe gently, and be proud of the dancer you're becoming."
 ];
 
 /* ---------- Would You Rather ---------- */
@@ -285,7 +253,7 @@ async function saveCard(title,lines){
  x.fillStyle="#65519a";x.font="700 30px FeisNunito, sans-serif";x.fillText("marseliaglx.github.io/feis-fun-kit",450,1258);
  const link=document.createElement("a");link.download="feis-fun-kit-card.png";link.href=c.toDataURL("image/png");link.click();
  if(button)button.textContent="✓ Card prepared";
- }catch{if(button)button.textContent="Could not save — try a screenshot";}
+ }catch{if(button)button.textContent="Could not save — please try again";}
 }
 function getWrapped(x,text,maxW){
  const result=[];let line="";
@@ -322,30 +290,41 @@ function renderMini(){
   if(view === "bless") return renderBless();
   if(view === "wyr") return renderWyr();
   if(view === "bingo") return renderBingo();
-  if(view === "daily") return renderDaily();
   if(view === "mum") return renderMum();
   if(view === "memory") return renderMemory();
   if(view === "personality") return renderPersonality();
   view = "home"; renderHome();
 }
 
-/* Bless Your Number */
+/* Enchant Your Number */
 function renderBless(){
  const app=$("#app");
- if(!M)M={seed:Math.floor(Math.random()*4294967296),reroll:0,blessed:false};
- let html=gameHead("✨","Bless Your Day","A little encouragement from the Feis Fairy.")+
- '<section class="panel bless-panel"><img class="bless-dancer" src="'+DANCERS[2]+'" alt="">'+
- '<button class="btn" id="blessBtn" type="button">'+(M.blessed?"Another blessing":"✨ Give me courage")+'</button>';
- if(M.blessed){
- const rnd=seededRand(M.seed+M.reroll*7919);
- const blessing=L(BLESSINGS[Math.floor(rnd()*BLESSINGS.length)]).replace(/Dear number \{n\}/g,"Dear dancer").replace(/Number \{n\}/g,"Brave dancer").replace(/number \{n\}/g,"this dancer").replace(/\{n\}/g,"dancer");
- const ritual=L(RITUALS[Math.floor(rnd()*RITUALS.length)]);
- M.card=[blessing,ritual];
- html+='<div class="bless-card"><p class="bless-fairy">🧚 The Feis Fairy says…</p><p class="bless-text">'+esc(blessing)+'</p><div class="ritual-box"><span>Your tiny ritual</span><p>'+esc(ritual)+'</p></div></div>'+shareRow("A little courage from the Feis Fairy!","Bless Your Day",M.card);
+ if(!M)M={number:"",spell:-1};
+ const enchanted=M.spell>=0;
+ let html=gameHead("🧚","Enchant Your Number","Let the Feis Fairy sprinkle a little magic on your competition number.")+
+ '<section class="panel bless-panel"><div class="fairy-charm" aria-hidden="true"><span>✦</span> 🧚 <span>✧</span></div>'+
+ '<label class="number-label" for="numInput">Your competition number</label>'+
+ '<input class="num-input" id="numInput" type="text" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" autocomplete="off" placeholder="e.g. 123" value="'+esc(M.number)+'" aria-describedby="numberHint">'+
+ '<p class="sub" id="numberHint">Just your number — it stays on this screen and is never saved by the game.</p>'+
+ '<button class="btn" id="blessBtn" type="button">✨ '+(enchanted?"Cast another lucky spell":"Enchant my number")+'</button>'+
+ '<p class="sub" id="numberError" role="status"></p>';
+ if(enchanted){
+ const spell=BLESSINGS[M.spell];
+ html+='<div class="bless-card" role="status"><p class="bless-fairy">✦ A lucky spell for ✦</p><div class="bless-num">No. '+esc(M.number)+'</div><p class="bless-text">'+esc(spell)+'</p><p class="fairy-signoff">With sparkle and good luck, the Feis Fairy 🧚</p></div>'+
+ '<p class="sub">A shared or saved card contains the message, not your number.</p>'+shareRow(spell,"A little fairy magic",[spell]);
  }
  app.innerHTML=html+"</section>";
- $("#blessBtn").onclick=()=>{if(M.blessed)M.reroll++;M.blessed=true;render();};
- if(M.blessed)bindShare("A little courage from the Feis Fairy!","Bless Your Day",M.card);
+ const input=$("#numInput");
+ input.oninput=()=>{input.value=input.value.replace(/[^0-9]/g,"").slice(0,5);$("#numberError").textContent="";};
+ $("#blessBtn").onclick=()=>{
+ const number=input.value.trim();
+ if(!/^[0-9]{1,5}$/.test(number)){ $("#numberError").textContent="Enter your competition number first.";input.focus();return;}
+ M.number=number;
+ const next=pick(BLESSINGS.map((_,i)=>i).filter(i=>i!==M.spell));
+ M.spell=next;render();
+ };
+ input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#blessBtn").onclick();}};
+ if(enchanted){const spell=BLESSINGS[M.spell];bindShare(spell,"A little fairy magic",[spell]);}
 }
 
 /* Would You Rather */
@@ -354,7 +333,7 @@ function renderWyr(){
   if(!M) M = { i:0, questions:shuffle(WYR).slice(0,10), picked:null };
   let html = gameHead("🤔", T2.title, T2.sub);
   if(M.i >= M.questions.length){
-    html += '<section class="panel champion"><span class="crown">🎀</span><h2>Ten choices, ten giggles!</h2><p>No right or wrong answers. Every dancer is different.</p><button class="btn mint" id="againBtn" type="button">🔁 Play another round</button></section>';
+    html += '<section class="panel champion"><span class="crown">🎀</span><h2>Ten choices complete!</h2><p>No right or wrong answers. Every dancer is different.</p><button class="btn mint" id="againBtn" type="button">🔁 Play another round</button></section>';
     app.innerHTML=html;
     $("#againBtn").onclick=()=>{ M=null; render(); };
     return;
@@ -434,38 +413,6 @@ function renderBingo(){
  $("#rememberBingo").onchange=e=>{if(e.target.checked){M.remember=true;M.expiresAt=Date.now()+BINGO_TTL;if(!saveBingo()){M.remember=false;M.expiresAt=0;e.target.checked=false;$("#bingoNotice").textContent="This browser could not save the card.";return;}$("#bingoNotice").textContent="Saved for 24 hours.";}else{M.remember=false;M.expiresAt=0;clearSavedBingo();$("#bingoNotice").textContent="Saved card removed from this device.";}}; 
  $("#newBtn").onclick=()=>{if(count&&!window.confirm("Start a new bingo card? Your current card will be replaced."))return;clearSavedBingo();M=newBingo(M.size);bingoCache=M;render();};
  bindShare(T2.shareText,T2.title,[score]);
-}
-
-/* Daily Feis Giggle */
-const GIGGLES=[
- ["Why did the hard shoe get a promotion?","It always took the right steps.","Find one thing that made you smile today."],
- ["What is a wig’s favourite subject?","Curl-culus.","Give a dance friend a kind compliment."],
- ["Why was the dance bag so good at surprises?","It had everything up its sleeve.","Think of something you did well today."],
- ["Why did the sock glue win an award?","It really stuck with it.","Take three relaxed breaths."],
- ["What does a reel say to a friend?","I’m really glad you’re here.","Cheer for someone else today."],
- ["Why did the trophy take a nap?","It was tired of standing on its pedestal.","Think of a funny moment from your last feis."],
- ["Why did the bobby pin bring a map?","It didn’t want to get lost in the curls.","Thank someone who helped you today."],
- ["What did the soft shoe say to the hard shoe?","You make quite an entrance!","Drink some water and relax your shoulders."],
- ["Why did the feis clock learn to dance?","It had plenty of time to practise.","Notice one lovely thing about the hall."],
- ["What did the glitter say to the dress?","Together, we’re brilliant.","Remember your favourite part of dancing."],
- ["Why did the click get a round of applause?","It made a great impression.","Name one thing you’re looking forward to."],
- ["Why did the lucky sock refuse to retire?","It was still on a roll.","Give yourself credit for showing up today."],
- ["What did the number card say backstage?","I’m pinned and ready!","Smile at someone who looks like they need a smile."],
- ["Why did the jig shoe bring a snack?","It had a lot of steps to take.","Take a little break from the screen."]
-];
-GIGGLES.push(...[["Why was the reel always so relaxed?","It knew how to go with the flow.","Take a little shoulder stretch."],["Why did the trophy join the band?","It already had a lot of brass.","Name a song you love."],["Why did the dancer carry a pencil?","To draw a perfect line.","Think of a good moment from today."],["What is a feis bag's favourite sport?","Packing.","Help tidy a shared space."],["Why did the shoe go to school?","It wanted to learn its steps.","Remember a step you once found difficult."],["Why did the wig go to the library?","It was looking for a good curl-up read.","Think of a book you enjoy."],["Why did the medal smile?","It was having a shining moment.","Give yourself a little smile."],["What did the trophy say to the shelf?","Thanks for holding me up.","Thank someone who supports you."],["Why did the sock go to a party?","It wanted to hang out with its sole mate.","Say hello to a dance friend."],["Why did the tiara go to school?","It wanted to be top of the class.","Name one thing you learned recently."],["Why did the shoe go camping?","It loved pitching in.","Offer a little help to a grown-up."],["Why was the practice skirt so happy?","It was on a roll.","Remember a fun practice session."],["Why did the hard shoe sit next to the drum?","They had a lot in common.","Listen for a rhythm nearby."],["Why did the bow get a medal?","It tied for first.","Think of a kind thing someone did."],["Why did the music stand look so proud?","It had excellent posture.","Stand comfortably tall for a moment."],["What did the feis clock say to the organiser?","Let's take this one minute at a time.","Relax your hands and take a breath."],["Why did the dance bag take a holiday?","It needed to unpack.","Rest your eyes for a moment."],["Why did the glitter get a job?","It was a bright spark.","Notice something colourful."],["What did the shoelace say to the shoe?","I'm always here to tie things together.","Think of a person you can rely on."],["Why did the wig love the wind?","It could let its hair down.","Find a quiet spot and enjoy a pause."],["Why did the medal go to the dance class?","It wanted to get into the swing of things.","Remember a favourite dance tune."],["What did the trophy say after a long feis?","I'm just here for the standing ovation.","Give a quiet round of applause to a friend."],["Why was the bobby pin a great detective?","It always found a clue in the curls.","Spot something pink in the hall."],["Why did the hard shoe refuse to whisper?","It was born to make a noise.","Notice a cheerful sound."],["Why did the soft shoe bring a cushion?","It liked a soft landing.","Sit comfortably and rest your feet."],["Why did the music note get invited everywhere?","It was always in tune with everyone.","Think of someone who makes you laugh."],["Why did the costume sparkle in the dark?","It was having a star moment.","Find something that glitters."],["Why did the dance teacher carry a ruler?","For the straightest lines.","Notice something beautifully arranged."],["Why did the wig become a comedian?","It had a twist in every story.","Tell a grown-up a silly joke."],["Why did the lucky sock become a magician?","It could disappear in the wash.","Check that you have all your dance gear."],["Why was the dance floor so popular?","Everyone stepped up to meet it.","Give a friendly smile to your group."],["Why did the jig shoe go to the bakery?","It wanted a little roll.","Take a moment to enjoy your snack if you have one."],["Why did the tiara take a break?","Even little crowns need a rest.","Let your face relax."],["Why did the chair love a feis?","It was always getting a standing ovation.","Rest when you need to."],["Why did the score sheet tell a joke?","It wanted to improve the marks for humour.","Think of a non-result highlight."],["Why did the ribbon win the race?","It was a natural at finish lines.","Be proud of finishing something today."],["Why did the music note wear a coat?","It was a little sharp outside.","Notice whether you feel comfortable."],["Why did the dance bag bring a map?","To find its way through the zips.","Help keep your things together."],["Why did the podium love surprises?","It had three levels of excitement.","Think of something you look forward to."],["Why did the hard shoe love the theatre?","It was a natural showstopper.","Recall a moment you enjoyed performing."],["Why did the shoe ask for a partner?","It was tired of being a solo sole.","Say something nice to someone nearby."],["Why did the feis Fairy carry a notebook?","To keep track of little moments of magic.","Name a little moment worth remembering."],["Why did the bow love music?","It was always tied to the beat.","Hum a favourite tune quietly."],["Why did the water bottle join the cheer squad?","It was full of good energy.","Have a sip of water if you need it."],["Why did the costume bag get a promotion?","It had everything covered.","Help a family member with a small task."],["Why did the dancer love the stars?","They sparkled without needing a trophy.","Remember that showing up is worth celebrating."]]);
-function renderDaily(){
- const app=$("#app"), now=new Date();
- const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
- const joke=GIGGLES[((day%GIGGLES.length)+GIGGLES.length)%GIGGLES.length];
- if(!M)M={revealed:false};
- app.innerHTML=gameHead("🃏","Daily Feis Giggle","A little laugh and a tiny challenge for today.")+
- '<div class="prompt-card"><span class="tag">Today’s joke</span>'+esc(joke[0])+'</div>'+
- (M.revealed?'<section class="panel"><h2>'+esc(joke[1])+'</h2><p class="sub">Your tiny challenge</p><p>'+esc(joke[2])+'</p>'+
- shareRow("A feis joke for today!", "Daily Feis Giggle", [joke[0],joke[1]])+'</section>':
- '<button class="btn mint" id="revealJoke" type="button">Reveal the punchline</button>');
- if(M.revealed)bindShare("A feis joke for today!","Daily Feis Giggle",[joke[0],joke[1]]);
- else $("#revealJoke").onclick=()=>{M.revealed=true;render();};
 }
 
 /* Which Feis Mum Are You */
