@@ -289,8 +289,8 @@ async function saveCard(title,lines){
  if(document.fonts)await document.fonts.ready;
  const c=document.createElement("canvas");c.width=900;c.height=1350;
  const x=c.getContext("2d");if(!x)throw Error("Canvas unavailable");
- x.fillStyle="#f8e8d9";x.fillRect(0,0,900,1350);x.fillStyle="#efb9c066";for(let i=0;i<900;i+=84)x.fillRect(i,0,42,1350);for(let i=0;i<1350;i+=84)x.fillRect(0,i,900,42);x.fillStyle="#fffdf3";x.beginPath();x.roundRect(45,45,810,1260,42);x.fill();x.strokeStyle="#b4827d";x.lineWidth=4;x.setLineDash([12,10]);x.beginPath();x.roundRect(66,66,768,1218,30);x.stroke();x.setLineDash([]);
- x.textAlign="center";x.fillStyle="#a93e70";x.font="700 42px FeisNunito, sans-serif";x.fillText("✦ Feis Fun Kit",450,132);
+ x.fillStyle="#e4f2ff";x.fillRect(0,0,900,1350);x.fillStyle="#a8d1f657";for(let i=0;i<900;i+=84)x.fillRect(i,0,42,1350);for(let i=0;i<1350;i+=84)x.fillRect(0,i,900,42);x.fillStyle="#fffefe";x.beginPath();x.roundRect(45,45,810,1260,42);x.fill();x.strokeStyle="#c0b9e8";x.lineWidth=4;x.setLineDash([12,10]);x.beginPath();x.roundRect(66,66,768,1218,30);x.stroke();x.setLineDash([]);
+ x.textAlign="center";x.fillStyle="#a13676";x.font="700 42px FeisNunito, sans-serif";x.fillText("✦ Feis Fun Kit",450,132);
  x.fillStyle="#30233f";x.font="400 54px FeisLilita, FeisNunito, sans-serif";
  let y=wrapText(x,title,450,235,700,62)+35;
  x.fillStyle="#665a73";
