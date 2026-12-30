@@ -171,3 +171,6 @@ footer{font-size:15px;line-height:1.5;max-width:760px}
 @media(max-width:350px){.menu-card,.menu-card:nth-child(n+5),.menu-card:last-child{grid-template-columns:minmax(0,1fr) 65px;gap:9px;padding:12px}.activity-art{width:65px;height:80px;overflow:hidden}.activity-art>span{scale:.82}.menu-card strong{font-size:24px}.menu-card .menu-blurb{font-size:16px}.btn{font-size:17px}.bingo-4 .bingo-cell{font-size:12px}}
 
 @media(max-width:680px){.bingo-5 .bingo-cell{font-size:13px;min-height:100px;padding:5px 2px}.bingo-4 .bingo-cell{font-size:14px;min-height:93px}}@media(max-width:350px){.bingo-5 .bingo-cell{font-size:12px}.bingo-4 .bingo-cell{font-size:13px}}
+
+/* Keep decorative patterns in the illustrations, away from body copy. */
+.menu .menu-card{background-image:none}
